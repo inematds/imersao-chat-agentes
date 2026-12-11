@@ -1133,5 +1133,7 @@
  "Instalar o Claude na VPS": "Install Claude on the VPS",
  "Instalar o Codex na VPS": "Install Codex on the VPS",
  "O Codex vem pelo npm, que chega junto com o Node. O login também é por link e código, pela sua assinatura do ChatGPT.": "You install Codex with npm, which comes with Node. You also sign in with a link and a code using your ChatGPT subscription.",
- "O Claude e o Codex entram pela sua assinatura. Nenhuma chave de API fica no servidor.": "You access Claude and Codex through your subscription. No API keys are stored on the server."
+ "O Claude e o Codex entram pela sua assinatura. Nenhuma chave de API fica no servidor.": "You access Claude and Codex through your subscription. No API keys are stored on the server.",
+ "ou o Codex (o Node do sistema pede sudo)": "or Codex (the system’s Node requires sudo)",
+ "Estes comandos são do v3, o sistema do Nei, que fala português (por isso o exemplo do /tarefa está em PT). O seu Jarvis do INTELECTO tem os dele, mais simples.": "These commands are for v3, Nei’s system, which speaks Portuguese (so the /tarefa example is in PT). Your INTELECTO Jarvis has its own, simpler commands."
 }
