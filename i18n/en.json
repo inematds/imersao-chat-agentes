@@ -1117,5 +1117,10 @@
  "resumo do dia": "Daily summary",
  "freio de emergência: para tudo": "Emergency stop. Stop everything.",
  "volta a trabalhar": "Resume work.",
- "Estes comandos são do v3, o sistema do Nei. O seu Jarvis do INTELECTO tem os dele, mais simples.": "These commands are for v3, Nei’s system. Your INTELECTO Jarvis has its own, simpler commands."
+ "Estes comandos são do v3, o sistema do Nei. O seu Jarvis do INTELECTO tem os dele, mais simples.": "These commands are for v3, Nei’s system. Your INTELECTO Jarvis has its own, simpler commands.",
+ "Dentro do WSL, `cd ~/projetos && pwd` mostra `/home/<user>/projetos`": "In WSL, `cd ~/projetos && pwd` shows `/home/<user>/projetos`",
+ "Ainda não tem o Claude ou o Codex no PC?": "Don’t have Claude or Codex on your PC yet?",
+ "rode os comandos desta parte dentro da VPS (`ssh vps`), onde a parte 1 instalou, ou faça a parte 5 antes e volte aqui.": "Run the commands in this section on the VPS (`ssh vps`), where you installed Claude or Codex in part 1, or do part 5 first and come back here.",
+ "USER : lembre que meu nome é ...": "USER : remember that my name is ...",
+ "JARVIS: Seu nome é ...": "JARVIS: Your name is ..."
 }

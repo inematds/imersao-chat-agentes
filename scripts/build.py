@@ -185,6 +185,8 @@ def terminal(cmd, ui, uid):
                 out.append(f'<span class="c"># {html.escape(t(ln[1:].strip()))}</span>')
             elif ln.startswith("# ") and not padrao:
                 out.append(f'<span class="c"># {html.escape(t(ln[2:].strip()))}</span>')
+            elif ln.startswith(">>"):
+                out.append(f'<span class="o">{html.escape(t(ln[2:].strip()))}</span>')
             elif ln.startswith(">"):
                 out.append(f'<span class="o">{html.escape(ln[1:].strip())}</span>')
             elif ln == "":
@@ -215,6 +217,8 @@ def coleta_cmd(cmd):
         for ln in linhas:
             if ln.startswith("#"):
                 coleta(ln[1:].strip())
+            elif ln.startswith(">>"):
+                coleta(ln[2:].strip())
     coleta(cmd.get("nota"))
     if cmd.get("linha"):
         coleta(NOTA_LINHA)

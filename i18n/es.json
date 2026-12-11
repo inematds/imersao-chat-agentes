@@ -1117,5 +1117,10 @@
  "resumo do dia": "resumen del día",
  "freio de emergência: para tudo": "freno de emergencia: detiene todo",
  "volta a trabalhar": "reanuda el trabajo",
- "Estes comandos são do v3, o sistema do Nei. O seu Jarvis do INTELECTO tem os dele, mais simples.": "Estos comandos son de v3, el sistema de Nei. Tu Jarvis de INTELECTO tiene sus propios comandos, que son más simples."
+ "Estes comandos são do v3, o sistema do Nei. O seu Jarvis do INTELECTO tem os dele, mais simples.": "Estos comandos son de v3, el sistema de Nei. Tu Jarvis de INTELECTO tiene sus propios comandos, que son más simples.",
+ "Dentro do WSL, `cd ~/projetos && pwd` mostra `/home/<user>/projetos`": "Dentro de WSL, `cd ~/projetos && pwd` muestra `/home/<user>/projetos`",
+ "Ainda não tem o Claude ou o Codex no PC?": "¿Todavía no tienes Claude o Codex en tu PC?",
+ "rode os comandos desta parte dentro da VPS (`ssh vps`), onde a parte 1 instalou, ou faça a parte 5 antes e volte aqui.": "ejecuta los comandos de esta parte dentro de la VPS (`ssh vps`), donde hiciste la instalación en la parte 1, o haz primero la parte 5 y vuelve aquí.",
+ "USER : lembre que meu nome é ...": "USUARIO : recuerda que mi nombre es ...",
+ "JARVIS: Seu nome é ...": "JARVIS: Tu nombre es ..."
 }
