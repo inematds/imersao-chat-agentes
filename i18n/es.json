@@ -1129,5 +1129,10 @@
  "troque <user> pelo seu usuário do GitHub": "Reemplaza <user> por tu nombre de usuario de GitHub",
  "203.0.113.10 é um IP de exemplo. Use o que o provedor mandou. No Windows o comando é o mesmo, no PowerShell. Na primeira vez ele pergunta se confia no servidor (yes/no): digite **yes** e Enter. Depois pede a senha do root.": "203.0.113.10 es una IP de ejemplo. Usa la que te dio el proveedor. En Windows, usa el mismo comando en PowerShell. La primera vez te pregunta si confías en el servidor (yes/no). Escribe **yes** y presiona Enter. Luego te pide la contraseña de root.",
  "No Mac/VPS: `nano ~/.ssh/config`. No Windows: `New-Item $HOME\\.ssh\\config` e depois `notepad $HOME\\.ssh\\config` (assim ele não vira config.txt).": "En Mac/VPS, usa `nano ~/.ssh/config`. En Windows, usa `New-Item $HOME\\.ssh\\config` y luego `notepad $HOME\\.ssh\\config` (así el archivo no se guarda como config.txt).",
- "na 1ª vez ele pergunta se confia no GitHub: digite yes": "la 1.ª vez te pregunta si confías en GitHub. Escribe yes"
+ "na 1ª vez ele pergunta se confia no GitHub: digite yes": "la 1.ª vez te pregunta si confías en GitHub. Escribe yes",
+ "para scripts .ps1, libere só para o seu usuário (uma vez; responda S, ou Y no Windows em inglês). O npm da parte 5 também precisa disso": "Para los scripts .ps1, permite la ejecución solo para tu usuario (una sola vez; responde S, o Y si Windows está en inglés). El npm de la parte 5 también lo necesita",
+ "Instalar o Claude na VPS": "Instalar Claude en el VPS",
+ "Instalar o Codex na VPS": "Instalar Codex en el VPS",
+ "O Codex vem pelo npm, que chega junto com o Node. O login também é por link e código, pela sua assinatura do ChatGPT.": "Codex se instala con npm, que viene con Node. También inicias sesión con un enlace y un código usando tu suscripción a ChatGPT.",
+ "O Claude e o Codex entram pela sua assinatura. Nenhuma chave de API fica no servidor.": "Accedes a Claude y Codex con tu suscripción. Ninguna clave de API se guarda en el servidor."
 }

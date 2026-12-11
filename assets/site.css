@@ -213,3 +213,12 @@ body.apresenta #slides .kicker,body.apresenta #slides .wrap>.mut{display:none}
 .foto img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .term pre .cmd.ativa{background:rgba(250,204,21,.18);outline:1px solid rgba(250,204,21,.5);border-radius:3px}
 .term pre .arq{color:var(--txt,#e7e7ea)}
+/* modo apresentação: caber em 1366x768 sem rolar */
+body.apresenta .slide{padding:3vh 5vw 80px;font-size:1.05em}
+body.apresenta .slide h3{font-size:clamp(1.6rem,3vw,2.3rem)}
+body.apresenta .term pre{font-size:.82rem;line-height:1.55;padding:10px 16px}
+body.apresenta .term{margin:0}
+body.apresenta .corpo{gap:10px;margin-top:10px}
+body.apresenta .term pre{white-space:pre-wrap;word-break:break-word}
+body.apresenta .rodape{font-size:.72rem;padding:5px 14px}
+body.apresenta .dica,body.apresenta .alerta{margin-top:10px;padding:10px 14px;font-size:.92rem}
