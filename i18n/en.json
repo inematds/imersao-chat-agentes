@@ -1126,5 +1126,8 @@
  "com sudo (poder de administrador)": "with sudo (administrator privileges)",
  "sudo:": "sudo:",
  "roda o comando como administrador e pede a sua senha. Na VPS, o Node do sistema exige o `sudo` para instalar o Codex.": "Runs the command as an administrator and asks for your password. On the VPS, the system's Node installation requires `sudo` to install Codex.",
- "troque <user> pelo seu usuário do GitHub": "Replace <user> with your GitHub username"
+ "troque <user> pelo seu usuário do GitHub": "Replace <user> with your GitHub username",
+ "203.0.113.10 é um IP de exemplo. Use o que o provedor mandou. No Windows o comando é o mesmo, no PowerShell. Na primeira vez ele pergunta se confia no servidor (yes/no): digite **yes** e Enter. Depois pede a senha do root.": "203.0.113.10 is an example IP address. Use the one your provider gave you. On Windows, run the same command in PowerShell. The first time, it asks if you trust the server (yes/no). Type **yes** and press Enter. Then it asks for the root password.",
+ "No Mac/VPS: `nano ~/.ssh/config`. No Windows: `New-Item $HOME\\.ssh\\config` e depois `notepad $HOME\\.ssh\\config` (assim ele não vira config.txt).": "On Mac or on the VPS, run `nano ~/.ssh/config`. On Windows, run `New-Item $HOME\\.ssh\\config`, then `notepad $HOME\\.ssh\\config` (this keeps the file from being named config.txt).",
+ "na 1ª vez ele pergunta se confia no GitHub: digite yes": "the 1st time, it asks if you trust GitHub. Type yes"
 }
