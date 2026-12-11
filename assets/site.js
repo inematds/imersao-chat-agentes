@@ -30,10 +30,12 @@
   document.querySelectorAll('.aba').forEach(function(a){
     a.addEventListener('click', function(){
       escolhe(a.dataset.so);
-      try{ localStorage.setItem(KS, a.dataset.so); }catch(e){}
+      /* só a escolha de sistema do PC fica salva; abas como GitHub, VPS ou cmd não apagam a escolha */
+      var so = a.dataset.so === 'mac' ? 'maclinux' : a.dataset.so;
+      if(so === 'maclinux' || so === 'windowspower'){ try{ localStorage.setItem(KS, so); }catch(e){} }
     });
   });
-  try{ var s = localStorage.getItem(KS); if(s) escolhe(s); }catch(e){}
+  try{ var s = localStorage.getItem(KS); if(s){ escolhe(s); if(s === 'maclinux') escolhe('mac'); } }catch(e){}
 
   /* copiar: só as linhas de comando (sem prompt, sem comentário, sem saída) */
   function copiaTexto(txt, ok, falha){

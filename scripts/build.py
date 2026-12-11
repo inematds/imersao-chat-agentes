@@ -24,21 +24,33 @@ UI = {
                sair="Sair (Esc)", pronto="Pronto quando", aprofunde="Para ir além", anterior="Anterior",
                proximo="Próximo", abrir="Abrir", rodape="Imersão Do chat ao agente · INEMA.CLUB",
                dica_apresentar="Dica: o botão Apresentar mostra um slide por tela; use as setas do teclado.",
-               topicos="Os tópicos", dia="Dia 1", saiba="Ver os tópicos"),
+               topicos="Os tópicos", dia="Dia 1", saiba="Ver os tópicos", onde="📁 Onde fica:",
+               so_dif="⚠️ No Windows o comando muda: abra a aba Windows (PowerShell). Dentro da VPS ou do WSL, use a aba Mac / Linux.",
+               so_igual="✓ Igual no Mac, no Linux e no Windows.",
+               so_cada="⚠️ Cada sistema tem o seu comando: abra a aba do seu (Windows, Mac ou VPS).",
+               so_linux="🐧 Roda dentro do Linux (VPS ou WSL): o mesmo comando para quem veio do Mac ou do Windows."),
     "en": dict(lang="en", idioma="Language", manha="Morning", tarde="Afternoon", inicio="Home",
                temaClaro="Light theme", temaEscuro="Dark theme", copiar="Copy", copiado="Copied",
                selecione="Select and copy", apresentar="Present", ant="← Previous", prox="Next →",
                sair="Exit (Esc)", pronto="Done when", aprofunde="Go further", anterior="Previous",
                proximo="Next", abrir="Open", rodape="Immersion From chat to agent · INEMA.CLUB",
                dica_apresentar="Tip: the Present button shows one slide per screen; use the arrow keys.",
-               topicos="The topics", dia="Day 1", saiba="See the topics"),
+               topicos="The topics", dia="Day 1", saiba="See the topics", onde="📁 Where it is:",
+               so_dif="⚠️ On Windows the command is different: open the Windows (PowerShell) tab. Inside the VPS or WSL, use the Mac / Linux tab.",
+               so_igual="✓ Same on Mac, Linux and Windows.",
+               so_cada="⚠️ Each system has its own command: open your tab (Windows, Mac or VPS).",
+               so_linux="🐧 Runs inside Linux (VPS or WSL): the same command whether you came from Mac or Windows."),
     "es": dict(lang="es", idioma="Idioma", manha="Mañana", tarde="Tarde", inicio="Inicio",
                temaClaro="Tema claro", temaEscuro="Tema oscuro", copiar="Copiar", copiado="Copiado",
                selecione="Selecciona y copia", apresentar="Presentar", ant="← Anterior", prox="Siguiente →",
                sair="Salir (Esc)", pronto="Listo cuando", aprofunde="Para ir más allá", anterior="Anterior",
                proximo="Siguiente", abrir="Abrir", rodape="Inmersión Del chat al agente · INEMA.CLUB",
                dica_apresentar="Consejo: el botón Presentar muestra una diapositiva por pantalla; usa las flechas del teclado.",
-               topicos="Los temas", dia="Día 1", saiba="Ver los temas"),
+               topicos="Los temas", dia="Día 1", saiba="Ver los temas", onde="📁 Dónde está:",
+               so_dif="⚠️ En Windows el comando cambia: abre la pestaña Windows (PowerShell). Dentro de la VPS o de WSL, usa la pestaña Mac / Linux.",
+               so_igual="✓ Igual en Mac, Linux y Windows.",
+               so_cada="⚠️ Cada sistema tiene su comando: abre la pestaña del tuyo (Windows, Mac o VPS).",
+               so_linux="🐧 Corre dentro de Linux (VPS o WSL): el mismo comando vengas de Mac o de Windows."),
 }
 LANGS = ["pt", "en", "es"]
 
@@ -160,7 +172,60 @@ def coleta_vis(v):
 
 
 # ---------------------------------------------------------------- terminal
-NOTA_LINHA = "Este bloco pede senha ou resposta no meio: o **Copiar** copia uma linha por vez. Cole, rode, responda e clique de novo."
+NOTA_LINHA = "Este bloco abre um programa ou faz perguntas no meio: o **Copiar** copia uma linha por vez. Cole, rode, responda (ou saia do programa) e clique de novo."
+
+
+# comando que abre um programa ou faz pergunta: o Copiar passa a copiar uma linha por vez
+INTERATIVO = re.compile(r"^(sudo |nano |ssh-keygen|ssh -T|ssh [a-z@0-9.]+$|adduser|gh auth login|claude$|codex$|codex login|tmux |"
+                        r"Set-ExecutionPolicy|winget |wsl --install|rmdir /s|.*\| ?(sudo -E )?(ba)?sh( -)?$|.*\| ?iex$|"
+                        r"docker run .*-it|docker compose exec|python3? -m intelecto (configurar|telegram|conversar|cofre))")
+
+
+def interativo(cmd):
+    return sum(1 for _, ls in cmd["abas"] for ln in _comandos(ls) if INTERATIVO.match(ln)) > 0 and \
+        any(len(_comandos(ls)) > 1 for _, ls in cmd["abas"])
+
+
+def tipo_aba(rot):
+    """win | cmd | unix | arq — decide o prompt da aba."""
+    low = rot.lower()
+    if "powershell" in low or re.search(r"(^|·\s*)windows", low):
+        return "win"
+    if low.startswith("cmd"):
+        return "cmd"
+    if any(x in low for x in ("mac", "linux", "vps", "wsl", "ubuntu", "seu pc", "terminal", "claude code", "codex", "github")):
+        return "unix"
+    return "arq"
+
+
+def _comandos(linhas):
+    return [ln.strip() for ln in linhas if ln.strip() and not ln.startswith(("#", ">"))]
+
+
+def compara_so(abas):
+    """'dif' se o Windows muda, 'igual' se é o mesmo comando; None se o bloco não tem as duas abas."""
+    rots = [r.lower() for r, _ in abas]
+    if any("mac, linux e windows" in r or "mac, linux ou windows" in r for r in rots):
+        return "igual"
+    if all(any(x in r for x in ("vps", "wsl")) for r in rots):
+        return "linux"
+    uni = [l for r, l in abas if tipo_aba(r) == "unix" and ("mac" in r.lower())]
+    win = [l for r, l in abas if tipo_aba(r) == "win"]
+    if not uni or not win:
+        return None
+    vps = [l for r, l in abas if "vps" in r.lower()]
+    # com aba VPS de comando próprio, cada sistema tem a sua aba
+    if vps and _comandos(vps[0]) != _comandos(uni[0]):
+        return "cada"
+    if _comandos(uni[0]) != _comandos(win[0]):
+        return "dif"
+    return "igual"
+
+
+def onde(o):
+    """Linha 'Onde fica' com o caminho em cada sistema."""
+    itens = " · ".join(f"<span>{inline(x)}</span>" for x in o)
+    return itens
 
 
 def terminal(cmd, ui, uid):
@@ -171,15 +236,8 @@ def terminal(cmd, ui, uid):
         if len(abas) > 1:
             botoes.append(f'<button class="aba" type="button" data-so="{so}" aria-selected="{"true" if k == 0 else "false"}">{html.escape(t(rot))}</button>')
         out = []
-        low = rot.lower()
-        if "powershell" in low or low.startswith("windows"):
-            padrao = "PS&gt; "
-        elif "cmd" in low:
-            padrao = "&gt; "
-        elif any(x in low for x in ("mac", "linux", "vps", "wsl", "ubuntu", "pc", "terminal", "claude code", "codex")):
-            padrao = "$ "
-        else:
-            padrao = ""  # arquivo, Telegram, texto: sem prompt
+        tipo = tipo_aba(rot)
+        padrao = {"win": "PS&gt; ", "cmd": "&gt; ", "unix": "$ "}.get(tipo, "")  # arquivo, Telegram, texto: sem prompt
         for ln in linhas:
             if ln.startswith("#") and padrao:
                 out.append(f'<span class="c"># {html.escape(t(ln[1:].strip()))}</span>')
@@ -205,10 +263,16 @@ def terminal(cmd, ui, uid):
     barra = ('<div class="barra"><span class="bol"></span><span class="bol"></span><span class="bol"></span>'
              + (f'<span class="abas" role="tablist">{"".join(botoes)}</span>' if botoes else rotulo_unico)
              + f'<button class="copia" type="button">{ui["copiar"]}</button></div>')
+    marca = ""
+    so = compara_so(abas)
+    if so:
+        marca = f'<div class="so so-{so}">{ui["so_" + so]}</div>'
+    if interativo(cmd):
+        cmd = dict(cmd, linha=True)
     notas = ([cmd["nota"]] if cmd.get("nota") else []) + ([NOTA_LINHA] if cmd.get("linha") else [])
     nota = "".join(f'<div class="rodape">{inline(n)}</div>' for n in notas)
     lin = ' data-linha="1"' if cmd.get("linha") else ""
-    return f'<div class="term"{lin}>{barra}{"".join(pres)}{nota}</div>'
+    return f'<div class="term"{lin}>{barra}{marca}{"".join(pres)}{nota}</div>'
 
 
 def coleta_cmd(cmd):
@@ -337,10 +401,11 @@ def pagina_topico(p, lista, lang, ui):
                 blocos.append(terminal(c, ui, f"{k}-{j}"))
         duas = " duas" if len(blocos) == 2 and s.get("lado") else ""
         cp = f'<div class="corpo{duas}">{"".join(blocos)}</div>' if blocos else ""
+        ond = f'<p class="onde"><b>{ui["onde"]}</b> {onde(s["onde"])}</p>' if s.get("onde") else ""
         dica = f'<p class="dica"><b>{inline(s["dica"][0])}</b> {inline(s["dica"][1])}</p>' if s.get("dica") else ""
         alerta = f'<p class="alerta"><b>{inline(s["alerta"][0])}</b> {inline(s["alerta"][1])}</p>' if s.get("alerta") else ""
         sl.append(f'<article class="slide" id="s{k}"><header><span class="n">{k}</span><h3>{inline(s["t"])}</h3></header>'
-                  f'{txts}{pts}{cp}{dica}{alerta}</article>')
+                  f'{txts}{pts}{cp}{ond}{dica}{alerta}</article>')
     corpo.append(f'<main><section id="slides"><div class="wrap"><p class="kicker">{inline(p["kicker"])}</p>'
                  f'<p class="mut" style="margin-bottom:18px">{ui["dica_apresentar"]}</p>'
                  f'<div class="slides">{"".join(sl)}</div></div></section>')
@@ -434,7 +499,7 @@ def coleta_tudo():
         coleta_vis(p.get("visual"))
         for s in p["slides"]:
             coleta(s["t"])
-            [coleta(y) for y in s.get("txt", []) + s.get("pontos", [])]
+            [coleta(y) for y in s.get("txt", []) + s.get("pontos", []) + s.get("onde", [])]
             for k in ("dica", "alerta"):
                 if s.get(k):
                     coleta(s[k][0]); coleta(s[k][1])

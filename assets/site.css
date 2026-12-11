@@ -222,3 +222,12 @@ body.apresenta .corpo{gap:10px;margin-top:10px}
 body.apresenta .term pre{white-space:pre-wrap;word-break:break-word}
 body.apresenta .rodape{font-size:.72rem;padding:5px 14px}
 body.apresenta .dica,body.apresenta .alerta{margin-top:10px;padding:10px 14px;font-size:.92rem}
+/* marca Windows igual/diferente e linha "Onde fica" (11/12/2026) */
+.term .so{padding:6px 14px;font:600 .82rem/1.4 Inter,sans-serif;border-bottom:1px solid #2b2b36}
+.term .so-cada,.term .so-dif{background:#3a2a12;color:#FACC15}
+.term .so-igual{background:#14261f;color:#7CE0C6}
+.onde{margin-top:12px;font-size:.92rem;line-height:1.6;max-width:60em}
+.onde b{font-family:Sora,sans-serif}
+
+body.apresenta .onde{margin-top:8px;font-size:.84rem}
+.term .so-linux{background:#1b2333;color:#93c5fd}
