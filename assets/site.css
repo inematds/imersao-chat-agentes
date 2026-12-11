@@ -189,7 +189,7 @@ body.apresenta .controle{display:flex;position:fixed;left:0;right:0;bottom:0;jus
 @media (max-width:900px){
   .hero .wrap{grid-template-columns:1fr}
   .corpo.duas{grid-template-columns:1fr}
-  .menu{display:none}
+  .menu a:first-child{display:none}.menu{gap:10px}.menu a{font-size:.85rem}
 }
 @media (max-width:560px){
   .slide{padding:20px}

@@ -25,7 +25,7 @@
 </div></div>
 <header class="hero" id="top"><div class="wrap">
   <div>
-    <p class="trilha"><a href="../../">Dia 1</a> · <a href="../../tarde/">Tarde</a> · Tarde · 1</p>
+    <p class="trilha"><a href="../../">Dia 1</a> · <a href="../../tarde/">Tarde</a> · Tópico 1</p>
     <div class="marcao"><span class="nm">INTELECTO</span><span class="esp">os arquivos do Jarvis</span></div>
     <h1 class="manchete"><span class="l">Ele tem uma personalidade.</span><span class="l">Ele sabe quem você é.</span><span class="l"><em>Tudo escrito em arquivos.</em></span></h1>
     <p class="lead">O INTELECTO é a receita da INEMA para montar um assistente pessoal em Python. A identidade dele fica em quatro arquivos Markdown que você edita; a memória, num banco no seu computador.</p>
@@ -56,14 +56,19 @@
     <span class="d">identidade/</span>  <span class="k"># SOUL, AGENTS, USER, MEMORY</span>
     memoria.db  <span class="k"># a memória</span>
     auditoria.jsonl  <span class="k"># tudo o que ele fez</span>
-    .cofre  <span class="k"># segredos cifrados (ex.: token do Telegram)</span></div><div class="term"><div class="barra"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="abas"><span class="aba" aria-selected="true">Mac / Linux</span></span><button class="copia" type="button">Copiar</button></div><pre data-so="maclinux"><span class="p">$ </span><span class="cmd">cd ~/projetos &amp;&amp; git clone https://github.com/inematds/intelecto-v2 &amp;&amp; cd intelecto-v2</span>
+    .cofre  <span class="k"># segredos cifrados (ex.: token do Telegram)</span></div><div class="term"><div class="barra"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="abas" role="tablist"><button class="aba" type="button" data-so="maclinux" aria-selected="true">Mac / Linux</button><button class="aba" type="button" data-so="windowspower" aria-selected="false">Windows (PowerShell)</button></span><button class="copia" type="button">Copiar</button></div><pre data-so="maclinux"><span class="p">$ </span><span class="cmd">cd ~/projetos &amp;&amp; git clone https://github.com/inematds/intelecto-v2 &amp;&amp; cd intelecto-v2</span>
 <span class="c"># demonstração completa, sem internet e sem modelo</span>
 <span class="p">$ </span><span class="cmd">python3 -m intelecto demo</span>
 <span class="c"># escolhe nome, personalidade e cérebro</span>
 <span class="p">$ </span><span class="cmd">python3 -m intelecto configurar</span>
 <span class="p">$ </span><span class="cmd">python3 -m intelecto verificar</span>
 <span class="c"># conversar usando a sua assinatura</span>
-<span class="p">$ </span><span class="cmd">python3 -m intelecto conversar --provedor claude --modelo sonnet</span></pre></div></div></article></div></div></section>
+<span class="p">$ </span><span class="cmd">python3 -m intelecto conversar --provedor claude --modelo sonnet</span></pre><pre data-so="windowspower" hidden><span class="p">PS&gt; </span><span class="cmd">cd ~\projetos; git clone https://github.com/inematds/intelecto-v2; cd intelecto-v2</span>
+<span class="c"># no Windows o comando é python (sem o 3)</span>
+<span class="p">PS&gt; </span><span class="cmd">python -m intelecto demo</span>
+<span class="p">PS&gt; </span><span class="cmd">python -m intelecto configurar</span>
+<span class="p">PS&gt; </span><span class="cmd">python -m intelecto verificar</span>
+<span class="p">PS&gt; </span><span class="cmd">python -m intelecto conversar --provedor claude --modelo sonnet</span></pre></div></div></article></div></div></section>
 <section class="extra"><div class="wrap"><div class="pronto"><h3>✓ Pronto quando</h3><ul><li>Os testes do <code>exemplo-jarvis</code> terminam com OK e o <code>smoke.py</code> mostra o nome gravado</li><li>Você editou o <code>SOUL.md</code> e o assistente passou a responder no tom que você escreveu</li><li>Você sabe em qual arquivo mudar o jeito, as regras e o que ele sabe de você</li></ul></div><div class="pronto" style="border-left-color:var(--fill);margin-top:16px"><h3>Para ir além</h3><ul><li><a href="https://inematds.github.io/do-chat-ao-agente-jarvis-v72/" target="_blank" rel="noopener">Curso Do chat ao agente · degrau 2: o seu Jarvis</a></li><li><a href="https://inematds.github.io/intelecto/doc/framework-comparison-pt.html" target="_blank" rel="noopener">A mercearia do INTELECTO (escolher funções e exportar o meu-assistente.md)</a></li><li><a href="https://github.com/inematds/intelecto" target="_blank" rel="noopener">INTELECTO (repositório)</a></li><li><a href="https://github.com/inematds/intelecto-v2" target="_blank" rel="noopener">INTELECTO v2 (repositório)</a></li></ul></div><div class="vizinhos" style="margin-top:26px"><a href="../../tarde/"><small>Tarde</small><b>Os tópicos</b></a><a class="prox" href="../../tarde/2-telegram-e-canais/"><small>Próximo</small><b>O Telegram e os seus canais</b></a></div></div></section></main>
 <div class="controle" role="group" aria-label="Apresentar"><button type="button" data-ant>← Anterior</button><span></span><button type="button" data-prox>Próximo →</button><button type="button" data-sair>Sair (Esc)</button></div>
 <footer><div class="wrap">
