@@ -62,3 +62,9 @@ manha/, tarde/        páginas geradas (não editar à mão)
 ```
 
 Os IPs dos exemplos (203.0.113.x) são da faixa reservada para documentação. Nenhum token, chave ou ID real aparece nas páginas.
+
+## Mais no INEMA.CLUB
+
+- Ficha deste curso: https://www.inema.club/cursos/398-do-chat-ao-agente-dia-1-terminal-ssh-git-e-o-seu-jarvis-em-slides-com-os-comandos/
+- Guia: como aprender inteligência artificial: https://www.inema.club/aprender-inteligencia-artificial/
+- Todos os cursos: https://www.inema.club/cursos/

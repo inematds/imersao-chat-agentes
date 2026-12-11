@@ -235,6 +235,11 @@ def rel(de_pid, de_lang, para_pid, para_lang):
     return ("../" * prof + url_pagina(para_pid, para_lang)) or "./"
 
 
+BACKLINK = ('<!-- inema-backlink:v1 -->\n<p style="display:block;width:100%;text-align:center;font-size:.85rem;margin:.75rem 0 0;opacity:.85">'
+            '<a href="https://www.inema.club/cursos/398-do-chat-ao-agente-dia-1-terminal-ssh-git-e-o-seu-jarvis-em-slides-com-os-comandos/" style="color:inherit;text-decoration:underline">Ficha completa deste curso no INEMA.CLUB</a> · '
+            '<a href="https://www.inema.club/aprender-inteligencia-artificial/" style="color:inherit;text-decoration:underline">Guia: como aprender inteligência artificial</a></p>\n<!-- /inema-backlink:v1 -->\n')
+
+
 def moldura(pid, lang, titulo, descricao, corpo, ui, slides=False):
     prof = (0 if lang == "pt" else 1) + (len(pid.split("/")) if pid else 0)
     raiz = "../" * prof or "./"
@@ -284,7 +289,7 @@ def moldura(pid, lang, titulo, descricao, corpo, ui, slides=False):
     <a href="{GITHUB}" target="_blank" rel="noopener">GitHub</a>
   </nav>
   <button class="tema" id="tema" type="button">{ui['temaClaro']}</button>
-</div></footer>
+{BACKLINK if (lang == "pt" and not pid) else ""}</div></footer>
 <script>window.TXT={txt};</script>
 <script src="{raiz}assets/site.js"></script>
 </body>
