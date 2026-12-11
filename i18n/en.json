@@ -1357,5 +1357,11 @@
  "cole, troque 203.0.113.10 pelo IP da sua VPS e só então aperte Enter": "paste it, replace 203.0.113.10 with your VPS IP address, and only then press Enter",
  "cole, troque 203.0.113.10 pelo IP da sua VPS (no fim da linha há outro) e só então aperte Enter": "paste it, replace 203.0.113.10 with your VPS IP address (it appears again at the end of the line), and only then press Enter",
  "voltar mais tarde: do seu PC, entre na VPS": "to return later, connect to your VPS from your PC",
- "já dentro da VPS, volte para a sessão": "once you're connected to your VPS, rejoin the session"
+ "já dentro da VPS, volte para a sessão": "once you're connected to your VPS, rejoin the session",
+ "Tecla Tab completa o nome da pasta. Seta para cima repete o comando anterior. No Windows, ao colar várias linhas, o Terminal pergunta se quer colar mesmo: clique em **Colar mesmo assim**.": "Press Tab to complete the folder name. Press the Up Arrow to recall the previous command. On Windows, Terminal asks for confirmation when you paste multiple lines. Click **Paste anyway**.",
+ "Colou várias linhas no Windows?": "Pasted multiple lines on Windows?",
+ "o Terminal mostra um aviso antes de colar: clique em **Colar mesmo assim**. Se cancelar, nada acontece.": "Terminal shows a warning before pasting. Click **Paste anyway**. If you cancel, nothing happens.",
+ "cole, troque 203.0.113.10 pelo IP da sua VPS e só então aperte Enter (ele pede a senha do aluno)": "paste it, replace 203.0.113.10 with your VPS IP address, and then press Enter (it asks for the student's password)",
+ "teste (troque o IP aqui também): deve entrar sem pedir a senha do servidor": "test it (replace the IP address here too). You should log in without being asked for the server password",
+ "teste (troque o IP aqui também)": "test it (replace the IP address here too)"
 }

@@ -1358,5 +1358,11 @@
  "cole, troque 203.0.113.10 pelo IP da sua VPS e só então aperte Enter": "pega, reemplaza 203.0.113.10 por la IP de tu VPS y solo entonces presiona Enter",
  "cole, troque 203.0.113.10 pelo IP da sua VPS (no fim da linha há outro) e só então aperte Enter": "pega, reemplaza 203.0.113.10 por la IP de tu VPS (hay otra al final de la línea) y solo entonces presiona Enter",
  "voltar mais tarde: do seu PC, entre na VPS": "para volver más tarde, conéctate a la VPS desde tu PC",
- "já dentro da VPS, volte para a sessão": "una vez dentro de la VPS, vuelve a la sesión"
+ "já dentro da VPS, volte para a sessão": "una vez dentro de la VPS, vuelve a la sesión",
+ "Tecla Tab completa o nome da pasta. Seta para cima repete o comando anterior. No Windows, ao colar várias linhas, o Terminal pergunta se quer colar mesmo: clique em **Colar mesmo assim**.": "La tecla Tab completa el nombre de la carpeta. La flecha hacia arriba repite el comando anterior. En Windows, al pegar varias líneas, la Terminal te pregunta si quieres pegarlas: haz clic en **Pegar de todos modos**.",
+ "Colou várias linhas no Windows?": "¿Pegaste varias líneas en Windows?",
+ "o Terminal mostra um aviso antes de colar: clique em **Colar mesmo assim**. Se cancelar, nada acontece.": "la Terminal muestra un aviso antes de pegar: haz clic en **Pegar de todos modos**. Si cancelas, no pasa nada.",
+ "cole, troque 203.0.113.10 pelo IP da sua VPS e só então aperte Enter (ele pede a senha do aluno)": "pega, reemplaza 203.0.113.10 por la IP de tu VPS y recién entonces presiona Enter (te pide la contraseña del alumno)",
+ "teste (troque o IP aqui também): deve entrar sem pedir a senha do servidor": "prueba (reemplaza la IP aquí también): debe iniciar sesión sin pedir la contraseña del servidor",
+ "teste (troque o IP aqui também)": "prueba (reemplaza la IP aquí también)"
 }
