@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WSL: Linux inside Windows · From chat to agent</title>
+<meta name="description" content="WSL runs a real Ubuntu environment inside Windows. It lets you use the same commands on your PC as on the VPS and Mac. It&#x27;s optional today. See if it makes sense for you.">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/imersao-chat-agentes/manha/2-wsl/"><link rel="alternate" hreflang="en" href="https://inematds.github.io/imersao-chat-agentes/en/manha/2-wsl/"><link rel="alternate" hreflang="es" href="https://inematds.github.io/imersao-chat-agentes/es/manha/2-wsl/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="../../../en/">🧭 From chat to agent</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Menu"><a href="../../../en/">Home</a><a class="on" href="../../../en/manha/">Morning</a><a href="../../../en/tarde/">Afternoon</a></nav>
+  <span class="lang" aria-label="Language"><a href="../../../manha/2-wsl/">PT</a><a class="on" aria-current="true" href="../../../en/manha/2-wsl/">EN</a><a href="../../../es/manha/2-wsl/">ES</a></span>
+</div></div>
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <p class="trilha"><a href="../../../en/">Day 1</a> · <a href="../../../en/manha/">Morning</a> · Part 2 · Optional</p>
+    <div class="marcao"><span class="nm">WSL</span><span class="esp">optional if you're interested</span></div>
+    <h1 class="manchete"><span class="l">Run Linux on Windows.</span><span class="l">Use the same commands.</span><span class="l"><em>Decide if you need it.</em></span></h1>
+    <p class="lead">WSL runs a real Ubuntu environment inside Windows. It lets you use the same commands on your PC as on the VPS and Mac. It's optional today. See if it makes sense for you.</p>
+    <div class="cta"><a class="btn" href="#s1">Start with slide 1</a><button class="btn ghost" type="button" data-apresentar>▶ Present</button></div>
+    <ul class="fatos"><li>For Windows 10/11 users only</li><li>Install it with one command in an administrator window</li><li>On days 2 and 3, the workshop container requires WSL on Windows</li></ul>
+  </div>
+  <div class="hero-vis"><div class="fluxo"><div class="caixa"><div class="i" aria-hidden="true">🪟</div><b>Windows</b><span>your programs</span></div><span class="seta" aria-hidden="true">→</span><div class="caixa"><div class="i" aria-hidden="true">🐧</div><b>WSL</b><span>Ubuntu</span></div><span class="seta" aria-hidden="true">→</span><div class="caixa"><div class="i" aria-hidden="true">⌨️</div><b>bash</b><span>same commands as on the VPS</span></div></div></div>
+</div></header>
+<main><section id="slides"><div class="wrap"><p class="kicker">Presentation</p><p class="mut" style="margin-bottom:18px">Tip: the Present button shows one slide per screen; use the arrow keys.</p><div class="slides"><article class="slide" id="s1"><header><span class="n">1</span><h3>What is WSL?</h3></header><p class="txt">WSL stands for Windows Subsystem for Linux. It gives you a full Linux environment that runs alongside Windows without having to set up a virtual machine or switch operating systems.</p><div class="corpo"><div class="colunas"><div class="coluna"><h4><span aria-hidden="true">🪟</span>PowerShell only <span class="tag">today</span></h4><ul><li>Only the basic tools to install</li><li>Different commands from the VPS</li><li>Enough for Day 1</li></ul></div><div class="coluna"><h4><span aria-hidden="true">🐧</span>With WSL</h4><ul><li>The same commands as on the Mac and VPS</li><li><code>bash</code>, <code>.sh</code>, and <code>systemd</code> work</li><li>Required by the workshop container on days 2 and 3</li></ul></div></div></div></article><article class="slide" id="s2"><header><span class="n">2</span><h3>When it makes sense to use WSL</h3></header><ul class="pontos"><li>You plan to run <code>.sh</code> scripts or keep services running, as you'll do on days 2 and 3</li><li>You want to use Docker on Windows. Docker Desktop uses WSL under the hood.</li><li>You want to practice on your PC exactly what you'll do on the VPS</li></ul><p class="dica"><b>If none of this applies to you today:</b> stick with PowerShell. You can install WSL later without losing anything.</p></article><article class="slide" id="s3"><header><span class="n">3</span><h3>Install</h3></header><div class="corpo"><div class="term"><div class="barra"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="abas"><span class="aba" aria-selected="true">PowerShell (administrator)</span></span><button class="copia" type="button">Copy</button></div><pre data-so="powershellad"><span class="p">PS&gt; </span><span class="cmd">wsl --install</span>
+<span class="c"># restart your computer when prompted</span>
+<span class="c"># after the restart, Ubuntu opens and asks you to create a Linux username and password</span>
+<span class="p">PS&gt; </span><span class="cmd">wsl -l -v</span>
+<span class="o">NAME      STATE      VERSION</span>
+<span class="o">* Ubuntu    Running    2</span></pre><div class="rodape">Virtualization must be enabled in the BIOS. Most current PCs ship with it enabled.</div></div></div><p class="alerta"><b>Your Ubuntu password</b> is what <code>sudo</code> asks for. Write it down. It won't appear on screen as you type.</p></article><article class="slide" id="s4"><header><span class="n">4</span><h3>How to get in and out, and where your files are</h3></header><p class="txt">Inside WSL, you have your own Linux home folder. Work there (<code>~/projetos</code>). It's much faster than working in Windows folders.</p><div class="corpo"><div class="arvore" role="img" aria-label="Where your files are in WSL"><span class="d">Ubuntu (WSL)</span>
+    <span class="d">/home/aluno/projetos/</span>  <span class="k"># work here</span>
+    <span class="d">/mnt/c/Users/nome/</span>  <span class="k"># your Windows C: drive as seen from inside WSL</span>
+<span class="d">Explorador do Windows</span>
+    <span class="d">\\wsl.localhost\Ubuntu\home\aluno</span>  <span class="k"># Linux as seen from Windows</span></div><div class="term"><div class="barra"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="abas"><span class="aba" aria-selected="true">Windows (PowerShell)</span></span><button class="copia" type="button">Copy</button></div><pre data-so="windowspower"><span class="p">PS&gt; </span><span class="cmd">wsl</span></pre><div class="rodape">The prompt changes. You're now in Ubuntu. The next commands are for Linux.</div></div><div class="term"><div class="barra"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="abas"><span class="aba" aria-selected="true">WSL (Ubuntu)</span></span><button class="copia" type="button">Copy</button></div><pre data-so="wslubuntu"><span class="p">$ </span><span class="cmd">mkdir -p ~/projetos &amp;&amp; cd ~/projetos</span>
+<span class="c"># open this folder in Windows File Explorer</span>
+<span class="p">$ </span><span class="cmd">explorer.exe .</span>
+<span class="c"># go back to PowerShell</span>
+<span class="p">$ </span><span class="cmd">exit</span></pre></div></div></article><article class="slide" id="s5"><header><span class="n">5</span><h3>Everything from part 1 works the same way in WSL</h3></header><p class="txt">Inside Ubuntu, use the <b>Mac / Linux</b> tab for the commands. Set up your SSH key, Git, Claude, and Codex again inside Ubuntu. Linux has its own <code>~/.ssh</code> folder.</p><div class="corpo"><div class="term" data-linha="1"><div class="barra"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="abas"><span class="aba" aria-selected="true">WSL (Ubuntu)</span></span><button class="copia" type="button">Copy</button></div><pre data-so="wslubuntu"><span class="p">$ </span><span class="cmd">sudo apt update &amp;&amp; sudo apt install -y git curl</span>
+<span class="p">$ </span><span class="cmd">ssh-keygen -t ed25519 -C &quot;meu-pc-wsl&quot;</span>
+<span class="p">$ </span><span class="cmd">curl -fsSL https://claude.ai/install.sh | bash</span></pre><div class="rodape">This block asks for a password or a response as you go. <b>Copy</b> copies one line at a time. Paste it, run it, respond, and click again.</div></div></div></article></div></div></section>
+<section class="extra"><div class="wrap"><div class="pronto"><h3>✓ Done when</h3><ul><li><code>wsl -l -v</code> shows Ubuntu running on WSL version 2</li><li>Inside WSL, <code>cd ~/projetos &amp;&amp; pwd</code> shows <code>/home/&lt;seu-usuario&gt;/projetos</code></li><li><code>explorer.exe .</code> opens that folder in Windows File Explorer</li></ul></div><div class="pronto" style="border-left-color:var(--fill);margin-top:16px"><h3>Go further</h3><ul><li><a href="https://github.com/inematds/chat-agentes-docker/blob/main/PASSO-A-PASSO.md" target="_blank" rel="noopener">Workshop container: step-by-step setup for WSL2 + Ubuntu</a></li></ul></div><div class="vizinhos" style="margin-top:26px"><a href="../../../en/manha/1-terminal-ssh/"><small>Previous</small><b>Terminal and SSH: the basics of access</b></a><a class="prox" href="../../../en/manha/3-docker/"><small>Next</small><b>Docker on your PC and VPS</b></a></div></div></section></main>
+<div class="controle" role="group" aria-label="Present"><button type="button" data-ant>← Previous</button><span></span><button type="button" data-prox>Next →</button><button type="button" data-sair>Exit (Esc)</button></div>
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>Immersion From chat to agent · INEMA.CLUB</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/imersao-chat-agentes" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Light theme</button>
+</div></footer>
+<script>window.TXT={"temaClaro": "Light theme", "temaEscuro": "Dark theme", "copiado": "Copied", "selecione": "Select and copy"};</script>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>

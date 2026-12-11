@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Los archivos que le dan forma a tu Jarvis · Del chat al agente</title>
+<meta name="description" content="INTELECTO es la receta de INEMA para armar un asistente personal en Python. Su identidad queda en cuatro archivos Markdown que tú editas y su memoria se guarda en una base de datos en tu computadora.">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/imersao-chat-agentes/tarde/1-arquivos-do-jarvis/"><link rel="alternate" hreflang="en" href="https://inematds.github.io/imersao-chat-agentes/en/tarde/1-arquivos-do-jarvis/"><link rel="alternate" hreflang="es" href="https://inematds.github.io/imersao-chat-agentes/es/tarde/1-arquivos-do-jarvis/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="../../../es/">🧭 Del chat al agente</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Menu"><a href="../../../es/">Inicio</a><a href="../../../es/manha/">Mañana</a><a class="on" href="../../../es/tarde/">Tarde</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../../../tarde/1-arquivos-do-jarvis/">PT</a><a href="../../../en/tarde/1-arquivos-do-jarvis/">EN</a><a class="on" aria-current="true" href="../../../es/tarde/1-arquivos-do-jarvis/">ES</a></span>
+</div></div>
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <p class="trilha"><a href="../../../es/">Día 1</a> · <a href="../../../es/tarde/">Tarde</a> · Tarde · 1</p>
+    <div class="marcao"><span class="nm">INTELECTO</span><span class="esp">los archivos de Jarvis</span></div>
+    <h1 class="manchete"><span class="l">Tiene personalidad.</span><span class="l">Sabe quién eres.</span><span class="l"><em>Todo queda escrito en archivos.</em></span></h1>
+    <p class="lead">INTELECTO es la receta de INEMA para armar un asistente personal en Python. Su identidad queda en cuatro archivos Markdown que tú editas y su memoria se guarda en una base de datos en tu computadora.</p>
+    <div class="cta"><a class="btn" href="#s1">Empezar por la diapositiva 1</a><button class="btn ghost" type="button" data-apresentar>▶ Presentar</button></div>
+    <ul class="fatos"><li>El ejemplo mínimo funciona sin internet, sin pip y sin clave</li><li>Cerebro intercambiable: suscripción, modelo local o nube</li><li>Un comando peligroso te pide el OK</li></ul>
+  </div>
+  <div class="hero-vis"><div class="arvore" role="img" aria-label="Los cuatro archivos de identidad"><span class="d">identidade/</span>
+    SOUL.md  <span class="k"># forma de ser</span>
+    AGENTS.md  <span class="k"># reglas</span>
+    USER.md  <span class="k"># quién eres</span>
+    MEMORY.md  <span class="k"># datos iniciales</span></div></div>
+</div></header>
+<main><section id="slides"><div class="wrap"><p class="kicker">Presentación</p><p class="mut" style="margin-bottom:18px">Consejo: el botón Presentar muestra una diapositiva por pantalla; usa las flechas del teclado.</p><div class="slides"><article class="slide" id="s1"><header><span class="n">1</span><h3>Qué es un "Jarvis"</h3></header><p class="txt">Un asistente que conversa contigo (por la terminal o por Telegram), recuerda lo que importa, habla como tú le indicas y usa herramientas con límites.</p><div class="corpo"><div class="fluxo"><div class="caixa"><div class="i" aria-hidden="true">📱</div><b>Canal</b><span>terminal o Telegram</span></div><span class="seta" aria-hidden="true">→</span><div class="caixa"><div class="i" aria-hidden="true">🔁</div><b>Ciclo</b><span>piensa → usa una herramienta → responde</span></div><span class="seta" aria-hidden="true">→</span><div class="caixa"><div class="i" aria-hidden="true">🧠</div><b>Cerebro</b><span>el modelo de IA</span></div><span class="seta" aria-hidden="true">→</span><div class="caixa"><div class="i" aria-hidden="true">🗄️</div><b>Memoria</b><span>base de datos en tu PC</span></div></div></div></article><article class="slide" id="s2"><header><span class="n">2</span><h3>La identidad en cuatro archivos</h3></header><div class="corpo"><div class="tabela-cx"><table class="tabela"><thead><tr><th>Archivo</th><th>Qué guarda</th><th>Ejemplo de línea</th></tr></thead><tbody><tr><td><code>SOUL.md</code></td><td>Tono, valores, estilo</td><td>Responde con brevedad y sin jerga</td></tr><tr><td><code>AGENTS.md</code></td><td>Cuándo usar herramientas y memoria</td><td>Antes de borrar algo, pide confirmación</td></tr><tr><td><code>USER.md</code></td><td>Quién es el dueño y qué prefiere</td><td>Prefiere un resumen en viñetas, a las 8h</td></tr><tr><td><code>MEMORY.md</code></td><td>Datos que se guardan la primera vez</td><td>La empresa se llama Atlas</td></tr></tbody></table></div></div><p class="dica"><b>Es texto:</b> para cambiar la forma de ser del asistente, editas un archivo. No necesitas programar.</p></article><article class="slide" id="s3"><header><span class="n">3</span><h3>Las demás piezas</h3></header><div class="corpo"><div class="colunas"><div class="coluna"><h4><span aria-hidden="true">🔁</span>Ciclo con límite</h4><ul><li>Piensa, usa una herramienta, responde</li><li>Como máximo, unas pocas rondas por pedido</li></ul></div><div class="coluna"><h4><span aria-hidden="true">🗄️</span>Memoria</h4><ul><li>Base de datos SQLite con búsqueda por palabra</li><li>Datos, conversaciones, soluciones, preferencias</li></ul></div><div class="coluna"><h4><span aria-hidden="true">🧠</span>Cerebro intercambiable</h4><ul><li>Claude o Codex con tu suscripción</li><li>Ollama (local) u OpenRouter (en la nube)</li></ul></div><div class="coluna"><h4><span aria-hidden="true">🧰</span>Herramientas</h4><ul><li>Archivos solo dentro de la carpeta de trabajo</li><li>Shell con lista de bloqueo</li></ul></div><div class="coluna"><h4><span aria-hidden="true">🛡️</span>Controles</h4><ul><li>Solo lee: sigue sin pedir permiso</li><li>Cambia algo: pide el OK</li><li>Acción destructiva: la rechaza</li></ul></div><div class="coluna"><h4><span aria-hidden="true">🧪</span>Pruebas</h4><ul><li>Demuestran que cada pieza funciona</li><li>Se ejecutan sin internet</li></ul></div></div></div></article><article class="slide" id="s4"><header><span class="n">4</span><h3>Ejecutar el ejemplo que demuestra que funciona</h3></header><p class="txt">El <code>exemplo-jarvis</code> usa solo la biblioteca estándar de Python y un cerebro simulado. Sirve para ver cómo funcionan la memoria y el ciclo antes de conectar nada real.</p><div class="corpo"><div class="term"><div class="barra"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="abas" role="tablist"><button class="aba" type="button" data-so="maclinux" aria-selected="true">Mac / Linux</button><button class="aba" type="button" data-so="windowspower" aria-selected="false">Windows (PowerShell)</button></span><button class="copia" type="button">Copiar</button></div><pre data-so="maclinux"><span class="p">$ </span><span class="cmd">cd ~/projetos</span>
+<span class="p">$ </span><span class="cmd">git clone https://github.com/inematds/intelecto.git</span>
+<span class="p">$ </span><span class="cmd">cd intelecto/exemplo-jarvis</span>
+<span class="p">$ </span><span class="cmd">python3 -m unittest discover -s . -p &#x27;test_*.py&#x27; -v</span>
+<span class="o">OK</span>
+<span class="p">$ </span><span class="cmd">python3 smoke.py</span>
+<span class="o">USER : lembre que meu nome é ...</span>
+<span class="o">JARVIS: Seu nome é ...</span></pre><pre data-so="windowspower" hidden><span class="c"># ¿No tienes Python? Ejecuta winget install Python.Python.3.12 (parte 5) y vuelve a abrir la terminal</span>
+<span class="p">PS&gt; </span><span class="cmd">cd ~\projetos</span>
+<span class="p">PS&gt; </span><span class="cmd">git clone https://github.com/inematds/intelecto.git</span>
+<span class="p">PS&gt; </span><span class="cmd">cd intelecto\exemplo-jarvis</span>
+<span class="p">PS&gt; </span><span class="cmd">python -m unittest discover -s . -p &#x27;test_*.py&#x27; -v</span>
+<span class="p">PS&gt; </span><span class="cmd">python smoke.py</span></pre></div></div><p class="dica"><b>Listo cuando:</b> las pruebas terminan con <b>OK</b> y <code>smoke.py</code> muestra el nombre guardado en la base de datos.</p></article><article class="slide" id="s5"><header><span class="n">5</span><h3>La tienda: elegir los ingredientes</h3></header><p class="txt">La tienda es una página que compara frameworks de agentes. Haz clic en las funciones que quieres y se agregarán al carrito. El botón exporta un resumen en Markdown, el archivo <code>meu-assistente.md</code>. Ábrela desde el enlace <b>La tienda de INTELECTO</b>, en "Para ir más allá".</p><div class="corpo"><div class="fluxo"><div class="caixa"><div class="i" aria-hidden="true">🛒</div><b>Tienda</b><span>elige funciones</span></div><span class="seta" aria-hidden="true">→</span><div class="caixa"><div class="i" aria-hidden="true">📝</div><b>meu-assistente.md</b><span>el documento de requisitos</span></div><span class="seta" aria-hidden="true">→</span><div class="caixa"><div class="i" aria-hidden="true">🤖</div><b>Claude / Codex</b><span>construye</span></div><span class="seta" aria-hidden="true">→</span><div class="caixa"><div class="i" aria-hidden="true">🧪</div><b>Pruebas</b><span>demuestran</span></div></div><div class="term"><div class="barra"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="abas"><span class="aba" aria-selected="true">Pedido para el agente</span></span><button class="copia" type="button">Copiar</button></div><pre data-so="pedidoparaoa"><span class="c"># pégalo en Claude Code o en Codex, dentro de la carpeta de tu Jarvis:</span>
+<span class="cmd arq">Construa o meu assistente a partir de meu-assistente.md e do doc/intelecto.md, um item por vez, com teste para cada um.</span></pre></div></div></article><article class="slide" id="s6"><header><span class="n">6</span><h3>La versión que funciona de verdad: INTELECTO v2</h3></header><p class="txt">La v2 ya viene lista: sin dependencias, con pruebas y con un cerebro que puede usar tu suscripción a Claude o Codex. Todo lo del asistente se guarda en <code>~/.intelecto2/</code>.</p><div class="corpo"><div class="arvore" role="img" aria-label="Carpeta de INTELECTO v2"><span class="d">~/.intelecto2/</span>
+    config.json  <span class="k"># nombre, cerebro, dónde ejecutar comandos</span>
+    <span class="d">identidade/</span>  <span class="k"># SOUL, AGENTS, USER, MEMORY</span>
+    memoria.db  <span class="k"># la memoria</span>
+    auditoria.jsonl  <span class="k"># todo lo que hizo</span>
+    .cofre  <span class="k"># secretos cifrados (por ejemplo, el token de Telegram)</span></div><div class="term"><div class="barra"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="abas"><span class="aba" aria-selected="true">Mac / Linux</span></span><button class="copia" type="button">Copiar</button></div><pre data-so="maclinux"><span class="p">$ </span><span class="cmd">cd ~/projetos &amp;&amp; git clone https://github.com/inematds/intelecto-v2 &amp;&amp; cd intelecto-v2</span>
+<span class="c"># demostración completa, sin internet y sin modelo</span>
+<span class="p">$ </span><span class="cmd">python3 -m intelecto demo</span>
+<span class="c"># elige nombre, personalidad y cerebro</span>
+<span class="p">$ </span><span class="cmd">python3 -m intelecto configurar</span>
+<span class="p">$ </span><span class="cmd">python3 -m intelecto verificar</span>
+<span class="c"># conversar con tu suscripción</span>
+<span class="p">$ </span><span class="cmd">python3 -m intelecto conversar --provedor claude --modelo sonnet</span></pre></div></div></article></div></div></section>
+<section class="extra"><div class="wrap"><div class="pronto"><h3>✓ Listo cuando</h3><ul><li>Las pruebas de <code>exemplo-jarvis</code> terminan con OK y <code>smoke.py</code> muestra el nombre guardado</li><li>Editaste <code>SOUL.md</code> y el asistente empezó a responder con el tono que definiste</li><li>Sabes en qué archivo cambiar su forma de ser, sus reglas y lo que sabe de ti</li></ul></div><div class="pronto" style="border-left-color:var(--fill);margin-top:16px"><h3>Para ir más allá</h3><ul><li><a href="https://inematds.github.io/do-chat-ao-agente-jarvis-v72/" target="_blank" rel="noopener">Curso Del chat al agente · paso 2: tu Jarvis</a></li><li><a href="https://inematds.github.io/intelecto/doc/framework-comparison-pt.html" target="_blank" rel="noopener">La tienda de INTELECTO (elegir funciones y exportar meu-assistente.md)</a></li><li><a href="https://github.com/inematds/intelecto" target="_blank" rel="noopener">INTELECTO (repositorio)</a></li><li><a href="https://github.com/inematds/intelecto-v2" target="_blank" rel="noopener">INTELECTO v2 (repositorio)</a></li></ul></div><div class="vizinhos" style="margin-top:26px"><a href="../../../es/tarde/"><small>Tarde</small><b>Los temas</b></a><a class="prox" href="../../../es/tarde/2-telegram-e-canais/"><small>Siguiente</small><b>Telegram y sus canales</b></a></div></div></section></main>
+<div class="controle" role="group" aria-label="Presentar"><button type="button" data-ant>← Anterior</button><span></span><button type="button" data-prox>Siguiente →</button><button type="button" data-sair>Salir (Esc)</button></div>
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>Inmersión Del chat al agente · INEMA.CLUB</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/imersao-chat-agentes" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>window.TXT={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "selecione": "Selecciona y copia"};</script>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>

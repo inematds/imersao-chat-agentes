@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude and Codex files · From chat to agent</title>
+<meta name="description" content="Claude Code and Codex rely on files to remember anything about you. Once you know where those files are, you know what to edit to change how they behave.">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/imersao-chat-agentes/manha/4-claude-codex-arquivos/"><link rel="alternate" hreflang="en" href="https://inematds.github.io/imersao-chat-agentes/en/manha/4-claude-codex-arquivos/"><link rel="alternate" hreflang="es" href="https://inematds.github.io/imersao-chat-agentes/es/manha/4-claude-codex-arquivos/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="../../../en/">🧭 From chat to agent</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Menu"><a href="../../../en/">Home</a><a class="on" href="../../../en/manha/">Morning</a><a href="../../../en/tarde/">Afternoon</a></nav>
+  <span class="lang" aria-label="Language"><a href="../../../manha/4-claude-codex-arquivos/">PT</a><a class="on" aria-current="true" href="../../../en/manha/4-claude-codex-arquivos/">EN</a><a href="../../../es/manha/4-claude-codex-arquivos/">ES</a></span>
+</div></div>
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <p class="trilha"><a href="../../../en/">Day 1</a> · <a href="../../../en/manha/">Morning</a> · Part 4</p>
+    <div class="marcao"><span class="nm">Files</span><span class="esp">for Claude and Codex</span></div>
+    <h1 class="manchete"><span class="l">The agent reads files.</span><span class="l">Some apply everywhere.</span><span class="l"><em>Others apply to just one project.</em></span></h1>
+    <p class="lead">Claude Code and Codex rely on files to remember anything about you. Once you know where those files are, you know what to edit to change how they behave.</p>
+    <div class="cta"><a class="btn" href="#s1">Start with slide 1</a><button class="btn ghost" type="button" data-apresentar>▶ Present</button></div>
+    <ul class="fatos"><li>Two levels: your user account (global) and the project folder</li><li>Your login is stored in a file you should never share</li><li>Skills are folders with a SKILL.md file inside</li></ul>
+  </div>
+  <div class="hero-vis"><div class="colunas"><div class="coluna"><h4><span aria-hidden="true">🌐</span>Global (your user account)</h4><ul><li><code>~/.claude/</code></li><li><code>~/.codex/</code></li><li><code>~/.agents/skills/</code></li></ul></div><div class="coluna"><h4><span aria-hidden="true">📁</span>Project (the folder)</h4><ul><li><code>CLAUDE.md</code> · <code>AGENTS.md</code></li><li><code>.claude/</code></li><li><code>.agents/skills/</code></li></ul></div></div></div>
+</div></header>
+<main><section id="slides"><div class="wrap"><p class="kicker">Presentation</p><p class="mut" style="margin-bottom:18px">Tip: the Present button shows one slide per screen; use the arrow keys.</p><div class="slides"><article class="slide" id="s1"><header><span class="n">1</span><h3>Two levels: global and project</h3></header><p class="txt">Files in your user account apply to all your projects on this machine. Files in the project folder apply only to that project and come with it when someone clones it with Git.</p><div class="corpo"><div class="tabela-cx"><table class="tabela"><thead><tr><th></th><th>Claude Code</th><th>Codex</th></tr></thead><tbody><tr><td>Global instructions</td><td><code>~/.claude/CLAUDE.md</code></td><td><code>~/.codex/AGENTS.md</code></td></tr><tr><td>Project instructions</td><td><code>CLAUDE.md</code> in the folder</td><td><code>AGENTS.md</code> in the folder</td></tr><tr><td>Configuration</td><td><code>~/.claude/settings.json</code></td><td><code>~/.codex/config.toml</code></td></tr><tr><td>User skills</td><td><code>~/.claude/skills/</code></td><td><code>~/.agents/skills/</code></td></tr><tr><td>Project skills</td><td><code>.claude/skills/</code></td><td><code>.agents/skills/</code></td></tr><tr><td>Login (do not share)</td><td><code>~/.claude/.credentials.json</code></td><td><code>~/.codex/auth.json</code></td></tr></tbody></table></div></div></article><article class="slide" id="s2"><header><span class="n">2</span><h3>Inside the ~/.claude folder</h3></header><div class="corpo duas"><div class="arvore" role="img" aria-label="~/.claude folder structure"><span class="d">~/.claude/</span>
+    CLAUDE.md  <span class="k"># your rules for all projects</span>
+    settings.json  <span class="k"># permissions, hooks, plugins, status bar</span>
+    <span class="d">skills/</span>  <span class="k"># one folder per skill, with SKILL.md</span>
+    <span class="d">agents/</span>  <span class="k"># subagents you created</span>
+    <span class="d">projects/</span>  <span class="k"># conversation history and memory for each project</span>
+    .credentials.json  <span class="k"># your login: never copy or show it</span></div><div class="term"><div class="barra"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="abas" role="tablist"><button class="aba" type="button" data-so="maclinux" aria-selected="true">Mac / Linux</button><button class="aba" type="button" data-so="windowspower" aria-selected="false">Windows (PowerShell)</button></span><button class="copia" type="button">Copy</button></div><pre data-so="maclinux"><span class="p">$ </span><span class="cmd">ls -la ~/.claude</span></pre><pre data-so="windowspower" hidden><span class="p">PS&gt; </span><span class="cmd">ls -Force ~\.claude</span></pre></div></div></article><article class="slide" id="s3"><header><span class="n">3</span><h3>Inside the ~/.codex folder</h3></header><div class="corpo duas"><div class="arvore" role="img" aria-label="~/.codex folder structure"><span class="d">~/.codex/</span>
+    AGENTS.md  <span class="k"># your rules for all projects</span>
+    config.toml  <span class="k"># model, permissions (sandbox), MCPs</span>
+    <span class="d">sessions/</span>  <span class="k"># conversation history</span>
+    auth.json  <span class="k"># your login: never copy or show it</span>
+<span class="d">~/.agents/skills/</span>  <span class="k"># user skills (read by Codex)</span></div><div class="term"><div class="barra"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="abas" role="tablist"><button class="aba" type="button" data-so="maclinux" aria-selected="true">Mac / Linux</button><button class="aba" type="button" data-so="windowspower" aria-selected="false">Windows (PowerShell)</button></span><button class="copia" type="button">Copy</button></div><pre data-so="maclinux"><span class="p">$ </span><span class="cmd">ls -la ~/.codex</span>
+<span class="p">$ </span><span class="cmd">codex login status</span></pre><pre data-so="windowspower" hidden><span class="p">PS&gt; </span><span class="cmd">ls -Force ~\.codex</span>
+<span class="p">PS&gt; </span><span class="cmd">codex login status</span></pre></div></div></article><article class="slide" id="s4"><header><span class="n">4</span><h3>Inside the project</h3></header><div class="corpo"><div class="arvore" role="img" aria-label="Structure of a project with an agent"><span class="d">meu-primeiro-agente/</span>
+    AGENTS.md  <span class="k"># what the project is, commands, and rules (Codex reads this)</span>
+    CLAUDE.md  <span class="k"># one line: @AGENTS.md (Claude reads the same rules)</span>
+    README.md  <span class="k"># for people: what it is and how to use it</span>
+    .claude/settings.json  <span class="k"># permissions for this project only</span>
+    <span class="d">.agents/skills/</span>  <span class="k"># skills tracked in Git</span>
+    .env  <span class="k"># secrets: keep them out of Git</span></div></div><p class="dica"><b>One set of rules, two agents:</b> Write the rules once in <code>AGENTS.md</code> and put only the line <code>@AGENTS.md</code> in <code>CLAUDE.md</code>. Claude imports the file, and both agents follow the same rules.</p></article><article class="slide" id="s5"><header><span class="n">5</span><h3>Skill = a folder with a SKILL.md file</h3></header><p class="txt">A skill is a packaged procedure. The agent reads the description and follows the instructions when the request matches. Claude and Codex use the same format.</p><div class="corpo"><div class="arvore" role="img" aria-label="Skill structure"><span class="d">skills/relatorio-semanal/</span>
+    SKILL.md  <span class="k"># name, description (when to use it), and steps</span>
+    modelo.md  <span class="k"># supporting files the skill uses</span></div><div class="term"><div class="barra"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="abas"><span class="aba" aria-selected="true">SKILL.md</span></span><button class="copia" type="button">Copy</button></div><pre data-so="skillmd"><span class="cmd arq">---</span>
+<span class="cmd arq">name: relatorio-semanal</span>
+<span class="cmd arq">description: Monta o relatório da semana a partir de entradas/. Use quando pedirem relatório semanal.</span>
+<span class="cmd arq">---</span>
+<span class="cmd arq">1. Leia os arquivos de entradas/ da semana.</span>
+<span class="cmd arq">2. Preencha modelo.md.</span>
+<span class="cmd arq">3. Salve em saidas/ com a data no nome.</span></pre></div></div></article><article class="slide" id="s6"><header><span class="n">6</span><h3>See what the agent loaded</h3></header><div class="corpo"><div class="term"><div class="barra"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="abas" role="tablist"><button class="aba" type="button" data-so="claudecode" aria-selected="true">Claude Code</button><button class="aba" type="button" data-so="codex" aria-selected="false">Codex</button></span><button class="copia" type="button">Copy</button></div><pre data-so="claudecode"><span class="p">$ </span><span class="cmd">claude</span>
+<span class="c"># in the conversation (the › symbol marks where you type to the agent, outside the terminal prompt):</span>
+<span class="p">› </span><span class="cmd">/memory</span>
+<span class="c"># shows which CLAUDE.md files were read and lets you edit them</span>
+<span class="p">› </span><span class="cmd">/status</span></pre><pre data-so="codex" hidden><span class="p">$ </span><span class="cmd">codex</span>
+<span class="c"># inside the conversation:</span>
+<span class="p">› </span><span class="cmd">/status</span>
+<span class="c"># shows the model, folder, permissions, and loaded instructions</span></pre></div></div></article><article class="slide" id="s7"><header><span class="n">7</span><h3>What never leaves your machine</h3></header><ul class="pontos"><li><code>~/.claude/.credentials.json</code> and <code>~/.codex/auth.json</code>: these are your login credentials. Anyone with the file can use your subscription.</li><li><code>.env</code>: Telegram tokens and API keys. Always add it to <code>.gitignore</code>.</li><li>Conversation history (<code>projects/</code>, <code>sessions/</code>): may contain excerpts from files and client data</li></ul><p class="alerta"><b>When asking for help:</b> send a screenshot of the error. Never send the contents of these files.</p></article></div></div></section>
+<section class="extra"><div class="wrap"><div class="pronto"><h3>✓ Done when</h3><ul><li>You open <code>~/.claude</code> and <code>~/.codex</code> and explain what each main file does</li><li>Your project has <code>AGENTS.md</code> and a <code>CLAUDE.md</code> that includes <code>@AGENTS.md</code></li><li><code>/memory</code> in Claude shows the <code>CLAUDE.md</code> it loaded</li></ul></div><div class="pronto" style="border-left-color:var(--fill);margin-top:16px"><h3>Go further</h3><ul><li><a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Claude Code: skills (official documentation)</a></li><li><a href="https://developers.openai.com/codex/skills" target="_blank" rel="noopener">Codex: skills (official documentation)</a></li><li><a href="https://agents.md" target="_blank" rel="noopener">AGENTS.md: the open format</a></li></ul></div><div class="vizinhos" style="margin-top:26px"><a href="../../../en/manha/3-docker/"><small>Previous</small><b>Docker on your PC and VPS</b></a><a class="prox" href="../../../en/manha/5-git/"><small>Next</small><b>Git, GitHub, and installing the agent</b></a></div></div></section></main>
+<div class="controle" role="group" aria-label="Present"><button type="button" data-ant>← Previous</button><span></span><button type="button" data-prox>Next →</button><button type="button" data-sair>Exit (Esc)</button></div>
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>Immersion From chat to agent · INEMA.CLUB</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/imersao-chat-agentes" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Light theme</button>
+</div></footer>
+<script>window.TXT={"temaClaro": "Light theme", "temaEscuro": "Dark theme", "copiado": "Copied", "selecione": "Select and copy"};</script>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>

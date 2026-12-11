@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Docker no seu PC e na VPS · Do chat ao agente</title>
+<meta name="description" content="O Docker empacota programas com tudo o que eles precisam numa caixa que roda igual no notebook e no servidor. A imersão tem uma caixa pronta com as ferramentas dos três dias.">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/imersao-chat-agentes/manha/3-docker/"><link rel="alternate" hreflang="en" href="https://inematds.github.io/imersao-chat-agentes/en/manha/3-docker/"><link rel="alternate" hreflang="es" href="https://inematds.github.io/imersao-chat-agentes/es/manha/3-docker/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="../../">🧭 Do chat ao agente</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Menu"><a href="../../">Início</a><a class="on" href="../../manha/">Manhã</a><a href="../../tarde/">Tarde</a></nav>
+  <span class="lang" aria-label="Idioma"><a class="on" aria-current="true" href="../../manha/3-docker/">PT</a><a href="../../en/manha/3-docker/">EN</a><a href="../../es/manha/3-docker/">ES</a></span>
+</div></div>
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <p class="trilha"><a href="../../">Dia 1</a> · <a href="../../manha/">Manhã</a> · Parte 3</p>
+    <div class="marcao"><span class="nm">Docker</span><span class="esp">no PC e na VPS</span></div>
+    <h1 class="manchete"><span class="l">Tudo cabe numa caixa.</span><span class="l">A caixa roda igual em todo lugar.</span><span class="l"><em>Seu PC fica limpo.</em></span></h1>
+    <p class="lead">O Docker empacota programas com tudo o que eles precisam numa caixa que roda igual no notebook e no servidor. A imersão tem uma caixa pronta com as ferramentas dos três dias.</p>
+    <div class="cta"><a class="btn" href="#s1">Começar pelo slide 1</a><button class="btn ghost" type="button" data-apresentar>▶ Apresentar</button></div>
+    <ul class="fatos"><li>Mesma caixa no Mac, no Windows e na VPS</li><li>Apagar a caixa não deixa sujeira no sistema</li><li>Os seus arquivos e logins ficam fora dela, em volumes</li></ul>
+  </div>
+  <div class="hero-vis"><div class="fluxo"><div class="caixa"><div class="i" aria-hidden="true">🧾</div><b>Imagem</b><span>a receita</span></div><span class="seta" aria-hidden="true">→</span><div class="caixa"><div class="i" aria-hidden="true">📦</div><b>Contêiner</b><span>a caixa rodando</span></div><span class="seta" aria-hidden="true">→</span><div class="caixa"><div class="i" aria-hidden="true">💾</div><b>Volume</b><span>o que fica guardado</span></div></div></div>
+</div></header>
+<main><section id="slides"><div class="wrap"><p class="kicker">Apresentação</p><p class="mut" style="margin-bottom:18px">Dica: o botão Apresentar mostra um slide por tela; use as setas do teclado.</p><div class="slides"><article class="slide" id="s1"><header><span class="n">1</span><h3>O que é o Docker</h3></header><p class="txt">Pense num contêiner de navio: o que vai dentro não importa para o navio, porque a caixa tem sempre o mesmo formato. O Docker faz isso com programas.</p><p class="txt">Em vez de instalar Python, Node e mais dez coisas no seu computador, você roda uma caixa que já traz tudo.</p><div class="corpo"><div class="colunas"><div class="coluna"><h4><span aria-hidden="true">🧾</span>Imagem</h4><ul><li>A receita pronta, baixada da internet</li><li>Ex.: <code>python:3.12</code>, <code>node:22</code></li></ul></div><div class="coluna"><h4><span aria-hidden="true">📦</span>Contêiner</h4><ul><li>A imagem rodando</li><li>Pode apagar e criar de novo</li></ul></div><div class="coluna"><h4><span aria-hidden="true">💾</span>Volume</h4><ul><li>Uma pasta que sobrevive à caixa</li><li>Seus projetos e logins ficam aqui</li></ul></div></div></div></article><article class="slide" id="s2"><header><span class="n">2</span><h3>Instalar no PC e na VPS</h3></header><div class="corpo"><div class="term"><div class="barra"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="abas" role="tablist"><button class="aba" type="button" data-so="maclinux" aria-selected="true">Mac / Linux</button><button class="aba" type="button" data-so="windowspower" aria-selected="false">Windows (PowerShell)</button><button class="aba" type="button" data-so="vpsubuntu" aria-selected="false">VPS (Ubuntu)</button></span><button class="copia" type="button">Copiar</button></div><pre data-so="maclinux"><span class="c"># Mac: instale o Docker Desktop (docker.com) e abra o app uma vez</span>
+<span class="p">$ </span><span class="cmd">docker --version</span></pre><pre data-so="windowspower" hidden><span class="c"># Windows: instale o Docker Desktop (docker.com); ele usa o WSL 2</span>
+<span class="p">PS&gt; </span><span class="cmd">docker --version</span></pre><pre data-so="vpsubuntu" hidden><span class="p">$ </span><span class="cmd">curl -fsSL https://get.docker.com | sh</span>
+<span class="c"># para usar sem sudo (saia e entre de novo no ssh depois)</span>
+<span class="p">$ </span><span class="cmd">sudo usermod -aG docker $USER</span>
+<span class="p">$ </span><span class="cmd">docker --version</span></pre></div></div><p class="dica"><b>Pronto quando:</b> <code>docker run --rm hello-world</code> mostra <b>Hello from Docker!</b></p></article><article class="slide" id="s3"><header><span class="n">3</span><h3>Os comandos do dia a dia</h3></header><div class="corpo"><div class="fluxo"><div class="caixa"><div class="i" aria-hidden="true">📁</div><b>Sua pasta</b><span>$PWD</span></div><span class="seta" aria-hidden="true">→</span><div class="caixa"><div class="i" aria-hidden="true">🔗</div><b>-v</b><span>liga as duas</span></div><span class="seta" aria-hidden="true">→</span><div class="caixa"><div class="i" aria-hidden="true">📦</div><b>/app</b><span>dentro da caixa</span></div></div><div class="term"><div class="barra"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="abas" role="tablist"><button class="aba" type="button" data-so="maclinux" aria-selected="true">Mac / Linux</button><button class="aba" type="button" data-so="windowspower" aria-selected="false">Windows (PowerShell)</button></span><button class="copia" type="button">Copiar</button></div><pre data-so="maclinux"><span class="c"># rodar uma caixa e apagar ao sair</span>
+<span class="p">$ </span><span class="cmd">docker run --rm hello-world</span>
+<span class="c"># entrar numa caixa com Python, vendo a pasta atual em /app</span>
+<span class="p">$ </span><span class="cmd">docker run --rm -it -v &quot;$PWD:/app&quot; -w /app python:3.12 bash</span>
+<span class="c"># o que está rodando / o que foi baixado</span>
+<span class="p">$ </span><span class="cmd">docker ps</span>
+<span class="p">$ </span><span class="cmd">docker images</span>
+<span class="c"># parar uma caixa pelo nome</span>
+<span class="p">$ </span><span class="cmd">docker stop &lt;nome&gt;</span></pre><pre data-so="windowspower" hidden><span class="p">PS&gt; </span><span class="cmd">docker run --rm hello-world</span>
+<span class="p">PS&gt; </span><span class="cmd">docker run --rm -it -v &quot;${PWD}:/app&quot; -w /app python:3.12 bash</span>
+<span class="p">PS&gt; </span><span class="cmd">docker ps</span>
+<span class="p">PS&gt; </span><span class="cmd">docker images</span></pre></div></div></article><article class="slide" id="s4"><header><span class="n">4</span><h3>Compose: a caixa descrita num arquivo</h3></header><p class="txt">Quando a caixa tem muitas opções, elas vão para um arquivo <code>compose.yaml</code>. Aí basta <code>docker compose up</code>.</p><div class="corpo"><div class="term"><div class="barra"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="abas" role="tablist"><button class="aba" type="button" data-so="composeyaml" aria-selected="true">compose.yaml</button><button class="aba" type="button" data-so="maclinux" aria-selected="false">Mac / Linux</button></span><button class="copia" type="button">Copiar</button></div><pre data-so="composeyaml"><span class="cmd arq">services:</span>
+<span class="cmd arq">  agente:</span>
+<span class="cmd arq">    image: node:22</span>
+<span class="cmd arq">    working_dir: /projetos</span>
+<span class="cmd arq">    volumes:</span>
+<span class="cmd arq">      - ./projetos:/projetos</span>
+<span class="cmd arq">      - logins:/root</span>
+<span class="cmd arq">    restart: unless-stopped</span>
+<span class="cmd arq">    command: sleep infinity</span>
+<span class="cmd arq">volumes:</span>
+<span class="cmd arq">  logins:</span></pre><pre data-so="maclinux" hidden><span class="p">$ </span><span class="cmd">docker compose up -d</span>
+<span class="p">$ </span><span class="cmd">docker compose exec agente bash</span>
+<span class="p">$ </span><span class="cmd">docker compose logs -f</span>
+<span class="p">$ </span><span class="cmd">docker compose down</span></pre></div></div><p class="dica"><b><code>restart: unless-stopped</code></b> é o que mantém a caixa ligada na VPS depois de um reinício do servidor.</p></article><article class="slide" id="s5"><header><span class="n">5</span><h3>A caixa da imersão</h3></header><p class="txt">O projeto <b>chat-agentes-docker</b> traz pronto o que os três dias usam: Claude Code e Codex, Git, Node 22, Python, Whisper e os kits já baixados. A caixa traz as ferramentas; o login da sua assinatura e os tokens continuam sendo seus.</p><ul class="pontos"><li>No PC: bom para testar sem instalar nada no sistema</li><li>Na VPS: a caixa fica ligada 24 horas com <code>restart: unless-stopped</code></li><li>Logins do Claude e do Codex ficam num volume: não somem quando a caixa é recriada</li></ul><div class="corpo"><div class="term"><div class="barra"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="abas"><span class="aba" aria-selected="true">Mac / Linux</span></span><button class="copia" type="button">Copiar</button></div><pre data-so="maclinux"><span class="p">$ </span><span class="cmd">cd ~/projetos</span>
+<span class="p">$ </span><span class="cmd">git clone https://github.com/inematds/chat-agentes-docker.git</span>
+<span class="p">$ </span><span class="cmd">cd chat-agentes-docker</span>
+<span class="c"># siga o README: ele mostra como subir a caixa e onde ficam os logins</span></pre></div></div></article><article class="slide" id="s6"><header><span class="n">6</span><h3>Cuidados</h3></header><ul class="pontos"><li><code>docker system prune</code> apaga caixas paradas e imagens sem uso: leia o que ele vai apagar antes de confirmar</li><li>Segredo não vai dentro da imagem: use um arquivo <code>.env</code> com <code>--env-file .env</code> (e o <code>.env</code> fora do Git)</li><li>Na VPS, não publique portas (<code>-p</code>) sem precisar: cada porta aberta é uma porta na internet</li></ul></article></div></div></section>
+<section class="extra"><div class="wrap"><div class="pronto"><h3>✓ Pronto quando</h3><ul><li><code>docker run --rm hello-world</code> mostra "Hello from Docker!" no PC ou na VPS</li><li>Você entra numa caixa com <code>docker run --rm -it ... bash</code> e vê a sua pasta em <code>/app</code></li><li>Você sabe dizer o que fica na imagem, no contêiner e no volume</li></ul></div><div class="pronto" style="border-left-color:var(--fill);margin-top:16px"><h3>Para ir além</h3><ul><li><a href="https://inematds.github.io/chat-agentes-docker/guia/" target="_blank" rel="noopener">Guia da caixa da imersão (chat-agentes-docker)</a></li></ul></div><div class="vizinhos" style="margin-top:26px"><a href="../../manha/2-wsl/"><small>Anterior</small><b>WSL: o Linux dentro do Windows</b></a><a class="prox" href="../../manha/4-claude-codex-arquivos/"><small>Próximo</small><b>Os arquivos do Claude e do Codex</b></a></div></div></section></main>
+<div class="controle" role="group" aria-label="Apresentar"><button type="button" data-ant>← Anterior</button><span></span><button type="button" data-prox>Próximo →</button><button type="button" data-sair>Sair (Esc)</button></div>
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>Imersão Do chat ao agente · INEMA.CLUB</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/imersao-chat-agentes" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>window.TXT={"temaClaro": "Tema claro", "temaEscuro": "Tema escuro", "copiado": "Copiado", "selecione": "Selecione e copie"};</script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

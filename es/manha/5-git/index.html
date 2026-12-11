@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Git, GitHub y la instalación del agente · Del chat al agente</title>
+<meta name="description" content="Git guarda el historial del proyecto: cada cambio del agente queda en una versión que puedes consultar y deshacer. Aquí instalas las herramientas, inicias sesión con tu suscripción y haces tu primer commit.">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/imersao-chat-agentes/manha/5-git/"><link rel="alternate" hreflang="en" href="https://inematds.github.io/imersao-chat-agentes/en/manha/5-git/"><link rel="alternate" hreflang="es" href="https://inematds.github.io/imersao-chat-agentes/es/manha/5-git/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="../../../es/">🧭 Del chat al agente</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Menu"><a href="../../../es/">Inicio</a><a class="on" href="../../../es/manha/">Mañana</a><a href="../../../es/tarde/">Tarde</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../../../manha/5-git/">PT</a><a href="../../../en/manha/5-git/">EN</a><a class="on" aria-current="true" href="../../../es/manha/5-git/">ES</a></span>
+</div></div>
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <p class="trilha"><a href="../../../es/">Día 1</a> · <a href="../../../es/manha/">Mañana</a> · Parte 5</p>
+    <div class="marcao"><span class="nm">Git</span><span class="esp">y GitHub</span></div>
+    <h1 class="manchete"><span class="l">Cada versión queda guardada.</span><span class="l">¿Te equivocaste? Puedes volver atrás.</span><span class="l"><em>GitHub guarda la copia.</em></span></h1>
+    <p class="lead">Git guarda el historial del proyecto: cada cambio del agente queda en una versión que puedes consultar y deshacer. Aquí instalas las herramientas, inicias sesión con tu suscripción y haces tu primer commit.</p>
+    <div class="cta"><a class="btn" href="#s1">Empezar por la diapositiva 1</a><button class="btn ghost" type="button" data-apresentar>▶ Presentar</button></div>
+    <ul class="fatos"><li>Instalación con winget (Windows) o Homebrew (Mac)</li><li>Inicio de sesión con tu suscripción, sin clave de API</li><li>El archivo <code>.env</code> con secretos nunca se sube a Git</li></ul>
+  </div>
+  <div class="hero-vis"><div class="fluxo"><div class="caixa"><div class="i" aria-hidden="true">✏️</div><b>Haces cambios</b><span>archivos</span></div><span class="seta" aria-hidden="true">→</span><div class="caixa"><div class="i" aria-hidden="true">📸</div><b>commit</b><span>versión guardada</span></div><span class="seta" aria-hidden="true">→</span><div class="caixa"><div class="i" aria-hidden="true">☁️</div><b>push</b><span>copia en GitHub</span></div><span class="seta" aria-hidden="true">→</span><div class="caixa"><div class="i" aria-hidden="true">⏪</div><b>restore</b><span>deshaces los cambios</span></div></div></div>
+</div></header>
+<main><section id="slides"><div class="wrap"><p class="kicker">Presentación</p><p class="mut" style="margin-bottom:18px">Consejo: el botón Presentar muestra una diapositiva por pantalla; usa las flechas del teclado.</p><div class="slides"><article class="slide" id="s1"><header><span class="n">1</span><h3>Instalar las herramientas</h3></header><p class="txt">Git, GitHub CLI (<code>gh</code>) y Node. Con Node instalas Codex. En Windows, instala también Python (se usa en la sesión de la tarde).</p><div class="corpo"><div class="term" data-linha="1"><div class="barra"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="abas" role="tablist"><button class="aba" type="button" data-so="windowspower" aria-selected="true">Windows (PowerShell)</button><button class="aba" type="button" data-so="maclinux" aria-selected="false">Mac / Linux</button><button class="aba" type="button" data-so="vpsubuntu" aria-selected="false">VPS (Ubuntu)</button></span><button class="copia" type="button">Copiar</button></div><pre data-so="windowspower"><span class="p">PS&gt; </span><span class="cmd">winget install Git.Git</span>
+<span class="p">PS&gt; </span><span class="cmd">winget install GitHub.cli</span>
+<span class="p">PS&gt; </span><span class="cmd">winget install OpenJS.NodeJS.LTS</span>
+<span class="p">PS&gt; </span><span class="cmd">winget install Python.Python.3.12</span></pre><pre data-so="maclinux" hidden><span class="c"># ¿No tienes Homebrew? Instálalo primero con el comando de brew.sh</span>
+<span class="p">$ </span><span class="cmd">/bin/bash -c &quot;$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)&quot;</span>
+<span class="p">$ </span><span class="cmd">brew install git gh node</span></pre><pre data-so="vpsubuntu" hidden><span class="p">$ </span><span class="cmd">sudo apt update &amp;&amp; sudo apt install -y git gh</span>
+<span class="p">$ </span><span class="cmd">curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -</span>
+<span class="p">$ </span><span class="cmd">sudo apt install -y nodejs</span></pre><div class="rodape">Este bloque te pide una contraseña o una respuesta durante la ejecución: el botón <b>Copiar</b> copia una línea a la vez. Pega, ejecuta, responde y vuelve a hacer clic.</div></div></div><p class="alerta"><b>Ahora cierra la terminal y vuelve a abrirla:</b> solo así la terminal reconoce Git, <code>gh</code> y <code>npm</code>, que acabas de instalar. Si no la reabres, en la siguiente diapositiva aparece "no se reconoce".</p></article><article class="slide" id="s2"><header><span class="n">2</span><h3>Instalar el agente</h3></header><div class="corpo"><div class="term"><div class="barra"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="abas" role="tablist"><button class="aba" type="button" data-so="windowspower" aria-selected="true">Windows (PowerShell)</button><button class="aba" type="button" data-so="maclinux" aria-selected="false">Mac / Linux</button></span><button class="copia" type="button">Copiar</button></div><pre data-so="windowspower"><span class="c"># Claude Code</span>
+<span class="p">PS&gt; </span><span class="cmd">irm https://claude.ai/install.ps1 | iex</span>
+<span class="c"># o Codex</span>
+<span class="p">PS&gt; </span><span class="cmd">npm install -g @openai/codex</span></pre><pre data-so="maclinux" hidden><span class="c"># Claude Code</span>
+<span class="p">$ </span><span class="cmd">curl -fsSL https://claude.ai/install.sh | bash</span>
+<span class="c"># o Codex</span>
+<span class="p">$ </span><span class="cmd">npm install -g @openai/codex</span></pre></div></div></article><article class="slide" id="s3"><header><span class="n">3</span><h3>Cerrar, volver a abrir y verificar</h3></header><p class="txt">Cierra la terminal y vuelve a abrirla una vez más: el agente también se acaba de instalar.</p><div class="corpo"><div class="term"><div class="barra"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="abas" role="tablist"><button class="aba" type="button" data-so="maclinux" aria-selected="true">Mac / Linux</button><button class="aba" type="button" data-so="windowspower" aria-selected="false">Windows (PowerShell)</button></span><button class="copia" type="button">Copiar</button></div><pre data-so="maclinux"><span class="p">$ </span><span class="cmd">git --version</span>
+<span class="p">$ </span><span class="cmd">gh --version</span>
+<span class="p">$ </span><span class="cmd">node -v</span>
+<span class="p">$ </span><span class="cmd">claude --version</span>
+<span class="p">$ </span><span class="cmd">codex --version</span></pre><pre data-so="windowspower" hidden><span class="p">PS&gt; </span><span class="cmd">git --version</span>
+<span class="p">PS&gt; </span><span class="cmd">gh --version</span>
+<span class="p">PS&gt; </span><span class="cmd">node -v</span>
+<span class="p">PS&gt; </span><span class="cmd">claude --version</span>
+<span class="p">PS&gt; </span><span class="cmd">codex --version</span></pre></div></div><p class="dica"><b>Listo cuando:</b> cada comando muestra un número. Basta con uno de los dos agentes.</p></article><article class="slide" id="s4"><header><span class="n">4</span><h3>Iniciar sesión con tu suscripción</h3></header><ul class="pontos"><li>Ninguna contraseña ni clave escrita en un archivo</li><li>Los datos de inicio de sesión se guardan en <code>~/.claude</code>, <code>~/.codex</code> y en la configuración de <code>gh</code> (parte 4)</li></ul><div class="corpo"><div class="term"><div class="barra"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="abas" role="tablist"><button class="aba" type="button" data-so="codex" aria-selected="true">Codex</button><button class="aba" type="button" data-so="claudecode" aria-selected="false">Claude Code</button><button class="aba" type="button" data-so="github" aria-selected="false">GitHub</button></span><button class="copia" type="button">Copiar</button></div><pre data-so="codex"><span class="p">$ </span><span class="cmd">codex login</span>
+<span class="p">$ </span><span class="cmd">codex login status</span>
+<span class="o">Logged in using ChatGPT</span></pre><pre data-so="claudecode" hidden><span class="p">$ </span><span class="cmd">claude</span>
+<span class="c"># en el 1.er uso se abre el inicio de sesión de tu cuenta de Claude</span>
+<span class="p">$ </span><span class="cmd">claude auth status</span></pre><pre data-so="github" hidden><span class="cmd arq">gh auth login</span>
+<span class="cmd arq">gh auth status</span>
+<span class="o">Logged in to github.com</span></pre></div></div></article><article class="slide" id="s5"><header><span class="n">5</span><h3>Quién eres para Git (una vez por equipo)</h3></header><div class="corpo"><div class="term"><div class="barra"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="abas" role="tablist"><button class="aba" type="button" data-so="maclinux" aria-selected="true">Mac / Linux</button><button class="aba" type="button" data-so="windowspower" aria-selected="false">Windows (PowerShell)</button></span><button class="copia" type="button">Copiar</button></div><pre data-so="maclinux"><span class="p">$ </span><span class="cmd">git config --global user.name &quot;Seu Nome&quot;</span>
+<span class="p">$ </span><span class="cmd">git config --global user.email &quot;voce@exemplo.com&quot;</span>
+<span class="p">$ </span><span class="cmd">git config --global init.defaultBranch main</span></pre><pre data-so="windowspower" hidden><span class="p">PS&gt; </span><span class="cmd">git config --global user.name &quot;Seu Nome&quot;</span>
+<span class="p">PS&gt; </span><span class="cmd">git config --global user.email &quot;voce@exemplo.com&quot;</span>
+<span class="p">PS&gt; </span><span class="cmd">git config --global init.defaultBranch main</span></pre></div></div></article><article class="slide" id="s6"><header><span class="n">6</span><h3>La carpeta del proyecto y el primer commit</h3></header><div class="corpo"><div class="arvore" role="img" aria-label="La carpeta del proyecto"><span class="d">meu-primeiro-agente/</span>
+    <span class="d">entradas/  saidas/  config/</span>  <span class="k"># qué entra, qué sale, ajustes</span>
+    .gitignore  <span class="k"># lista de lo que Git ignora</span>
+    .env  <span class="k"># se ignora el secreto</span>
+    .env.example  <span class="k"># la plantilla, sin valor, se guarda en Git</span></div><div class="term"><div class="barra"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="abas" role="tablist"><button class="aba" type="button" data-so="maclinux" aria-selected="true">Mac / Linux</button><button class="aba" type="button" data-so="windowspower" aria-selected="false">Windows (PowerShell)</button></span><button class="copia" type="button">Copiar</button></div><pre data-so="maclinux"><span class="p">$ </span><span class="cmd">mkdir -p ~/projetos/meu-primeiro-agente/{entradas,saidas,config}</span>
+<span class="p">$ </span><span class="cmd">cd ~/projetos/meu-primeiro-agente</span>
+<span class="p">$ </span><span class="cmd">printf &#x27;.env\n.env.*\n!.env.example\n&#x27; &gt; .gitignore</span>
+<span class="p">$ </span><span class="cmd">echo &#x27;SEGREDO_TREINO=troque&#x27; &gt; .env</span>
+<span class="p">$ </span><span class="cmd">echo &#x27;SEGREDO_TREINO=&#x27; &gt; .env.example</span>
+<span class="p">$ </span><span class="cmd">git init &amp;&amp; git add . &amp;&amp; git commit -m &quot;pasta inicial&quot;</span></pre><pre data-so="windowspower" hidden><span class="p">PS&gt; </span><span class="cmd">mkdir ~\projetos\meu-primeiro-agente</span>
+<span class="p">PS&gt; </span><span class="cmd">cd ~\projetos\meu-primeiro-agente</span>
+<span class="p">PS&gt; </span><span class="cmd">mkdir entradas, saidas, config</span>
+<span class="p">PS&gt; </span><span class="cmd">Set-Content .gitignore &quot;.env`n.env.*`n!.env.example&quot;</span>
+<span class="p">PS&gt; </span><span class="cmd">Set-Content .env &#x27;SEGREDO_TREINO=troque&#x27;</span>
+<span class="p">PS&gt; </span><span class="cmd">Set-Content .env.example &#x27;SEGREDO_TREINO=&#x27;</span>
+<span class="p">PS&gt; </span><span class="cmd">git init; git add .; git commit -m &quot;pasta inicial&quot;</span></pre></div></div></article><article class="slide" id="s7"><header><span class="n">7</span><h3>El ciclo de cada día</h3></header><div class="corpo"><div class="fluxo"><div class="caixa"><div class="i" aria-hidden="true">👀</div><b>status</b><span>qué cambió</span></div><span class="seta" aria-hidden="true">→</span><div class="caixa"><div class="i" aria-hidden="true">➕</div><b>add</b><span>prepara</span></div><span class="seta" aria-hidden="true">→</span><div class="caixa"><div class="i" aria-hidden="true">📸</div><b>commit</b><span>guarda</span></div><span class="seta" aria-hidden="true">→</span><div class="caixa"><div class="i" aria-hidden="true">📜</div><b>log</b><span>historial</span></div></div><div class="term"><div class="barra"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="abas"><span class="aba" aria-selected="true">Mac / Linux</span></span><button class="copia" type="button">Copiar</button></div><pre data-so="maclinux"><span class="p">$ </span><span class="cmd">git status</span>
+<span class="c"># qué cambió, línea por línea</span>
+<span class="p">$ </span><span class="cmd">git diff</span>
+<span class="p">$ </span><span class="cmd">git add .</span>
+<span class="p">$ </span><span class="cmd">git commit -m &quot;o que mudou, em uma frase&quot;</span>
+<span class="p">$ </span><span class="cmd">git log --oneline</span>
+<span class="c"># deshacer el cambio en un archivo que aún no se ha guardado en un commit</span>
+<span class="p">$ </span><span class="cmd">git restore arquivo.md</span></pre></div></div></article><article class="slide" id="s8"><header><span class="n">8</span><h3>Publicar en GitHub</h3></header><div class="corpo"><div class="term"><div class="barra"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="abas"><span class="aba" aria-selected="true">Mac / Linux</span></span><button class="copia" type="button">Copiar</button></div><pre data-so="maclinux"><span class="p">$ </span><span class="cmd">gh repo create meu-primeiro-agente --private --source=. --push</span>
+<span class="c"># después de cada commit:</span>
+<span class="p">$ </span><span class="cmd">git push</span>
+<span class="c"># en otra computadora (o en la VPS):</span>
+<span class="p">$ </span><span class="cmd">git clone git@github.com:&lt;seu-usuario&gt;/meu-primeiro-agente.git</span></pre></div></div><p class="dica"><b>Primero en privado:</b> haz público solo lo que hayas revisado. Un <code>.env</code> publicado por error sigue en el historial: cambia el secreto de inmediato.</p></article><article class="slide" id="s9"><header><span class="n">9</span><h3>Verificar que el secreto quedó fuera</h3></header><div class="corpo"><div class="term"><div class="barra"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="abas" role="tablist"><button class="aba" type="button" data-so="maclinux" aria-selected="true">Mac / Linux</button><button class="aba" type="button" data-so="windowspower" aria-selected="false">Windows (PowerShell)</button></span><button class="copia" type="button">Copiar</button></div><pre data-so="maclinux"><span class="p">$ </span><span class="cmd">git status</span>
+<span class="o">nothing to commit, working tree clean</span>
+<span class="p">$ </span><span class="cmd">git ls-files | grep -c &#x27;^.env$&#x27;</span>
+<span class="o">0</span></pre><pre data-so="windowspower" hidden><span class="p">PS&gt; </span><span class="cmd">git status</span>
+<span class="p">PS&gt; </span><span class="cmd">git ls-files | Select-String -Pattern &#x27;^\.env$&#x27;</span>
+<span class="c"># no debe mostrar nada</span></pre></div></div></article></div></div></section>
+<section class="extra"><div class="wrap"><div class="pronto"><h3>✓ Listo cuando</h3><ul><li><code>git --version</code>, <code>gh --version</code> y <code>claude --version</code> (o <code>codex --version</code>) muestran números</li><li><code>codex login status</code> muestra "Logged in using ChatGPT" o <code>claude auth status</code> muestra tu inicio de sesión</li><li><code>git status</code> muestra "working tree clean" y <code>.env</code> no aparece en <code>git ls-files</code></li><li>El repositorio aparece como privado en tu cuenta de GitHub</li></ul></div><div class="pronto" style="border-left-color:var(--fill);margin-top:16px"><h3>Para ir más allá</h3><ul><li><a href="https://inematds.github.io/do-chat-ao-agente-terminal-v72/" target="_blank" rel="noopener">Curso Del chat al agente · paso 1: la terminal</a></li></ul></div><div class="vizinhos" style="margin-top:26px"><a href="../../../es/manha/4-claude-codex-arquivos/"><small>Anterior</small><b>Los archivos de Claude y Codex</b></a><a class="prox" href="../../../es/manha/6-pastas-e-md/"><small>Siguiente</small><b>Por qué importan las carpetas y los archivos .md</b></a></div></div></section></main>
+<div class="controle" role="group" aria-label="Presentar"><button type="button" data-ant>← Anterior</button><span></span><button type="button" data-prox>Siguiente →</button><button type="button" data-sair>Salir (Esc)</button></div>
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>Inmersión Del chat al agente · INEMA.CLUB</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/imersao-chat-agentes" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>window.TXT={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "selecione": "Selecciona y copia"};</script>
+<script src="../../../assets/site.js"></script>
+</body>
+</html>

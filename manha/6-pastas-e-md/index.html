@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Por que pastas e arquivos .md importam · Do chat ao agente</title>
+<meta name="description" content="Cada conversa com a IA começa do zero. O que faz o trabalho continuar de um dia para o outro é a estrutura: pastas com papel claro e arquivos .md que o agente lê primeiro. Esta parte é uma conversa sobre isso.">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/imersao-chat-agentes/manha/6-pastas-e-md/"><link rel="alternate" hreflang="en" href="https://inematds.github.io/imersao-chat-agentes/en/manha/6-pastas-e-md/"><link rel="alternate" hreflang="es" href="https://inematds.github.io/imersao-chat-agentes/es/manha/6-pastas-e-md/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="../../">🧭 Do chat ao agente</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Menu"><a href="../../">Início</a><a class="on" href="../../manha/">Manhã</a><a href="../../tarde/">Tarde</a></nav>
+  <span class="lang" aria-label="Idioma"><a class="on" aria-current="true" href="../../manha/6-pastas-e-md/">PT</a><a href="../../en/manha/6-pastas-e-md/">EN</a><a href="../../es/manha/6-pastas-e-md/">ES</a></span>
+</div></div>
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <p class="trilha"><a href="../../">Dia 1</a> · <a href="../../manha/">Manhã</a> · Parte 6 · conversa</p>
+    <div class="marcao"><span class="nm">Estrutura</span><span class="esp">pastas e .md</span></div>
+    <h1 class="manchete"><span class="l">A IA esquece tudo.</span><span class="l">O arquivo não esquece.</span><span class="l"><em>A pasta vira memória.</em></span></h1>
+    <p class="lead">Cada conversa com a IA começa do zero. O que faz o trabalho continuar de um dia para o outro é a estrutura: pastas com papel claro e arquivos .md que o agente lê primeiro. Esta parte é uma conversa sobre isso.</p>
+    <div class="cta"><a class="btn" href="#s1">Começar pelo slide 1</a><button class="btn ghost" type="button" data-apresentar>▶ Apresentar</button></div>
+    <ul class="fatos"><li>Markdown (.md) é texto simples que gente e IA leem bem</li><li>O mercado está convergindo para o mesmo desenho</li><li>Mais teoria do que comando</li></ul>
+  </div>
+  <div class="hero-vis"><div class="fluxo"><div class="caixa"><div class="i" aria-hidden="true">📄</div><b>AGENTS.md</b><span>as regras</span></div><span class="seta" aria-hidden="true">→</span><div class="caixa"><div class="i" aria-hidden="true">🗺️</div><b>contexto</b><span>onde estamos</span></div><span class="seta" aria-hidden="true">→</span><div class="caixa"><div class="i" aria-hidden="true">✅</div><b>tarefa</b><span>o que falta</span></div><span class="seta" aria-hidden="true">→</span><div class="caixa"><div class="i" aria-hidden="true">🧾</div><b>handoff</b><span>a passagem</span></div></div></div>
+</div></header>
+<main><section id="slides"><div class="wrap"><p class="kicker">Conversa</p><p class="mut" style="margin-bottom:18px">Dica: o botão Apresentar mostra um slide por tela; use as setas do teclado.</p><div class="slides"><article class="slide" id="s1"><header><span class="n">1</span><h3>O problema: a IA começa do zero</h3></header><p class="txt">A janela de conversa é a memória de curto prazo do agente. Fechou, acabou. Se a decisão de ontem só existe no chat de ontem, hoje ela não existe.</p><p class="txt">A saída é tirar o que importa do chat e pôr em arquivo, num lugar previsível, que o agente lê ao começar.</p><div class="corpo"><div class="colunas"><div class="coluna"><h4><span aria-hidden="true">💬</span>Só no chat</h4><ul><li>Some ao fechar</li><li>Cada sessão repete as mesmas perguntas</li><li>Erros voltam</li></ul></div><div class="coluna"><h4><span aria-hidden="true">📁</span>Em arquivos</h4><ul><li>Fica no disco e no Git</li><li>Qualquer agente retoma</li><li>Erro vira regra escrita</li></ul></div></div></div></article><article class="slide" id="s2"><header><span class="n">2</span><h3>A estrutura que usamos aqui</h3></header><p class="txt">Todo projeto da INEMA tem o mesmo núcleo. Um agente novo, Claude ou Codex, lê estes arquivos e continua de onde o outro parou.</p><div class="corpo"><div class="arvore" role="img" aria-label="O núcleo de contexto de um projeto"><span class="d">projeto/</span>
+    AGENTS.md  <span class="k"># porta de entrada: o que é, o que ler, comandos, regras</span>
+    context/overview.md  <span class="k"># o projeto em poucas linhas, para quem chega</span>
+    context/current-state.md  <span class="k"># foto datada de onde estamos</span>
+    tasks/current.md  <span class="k"># a tarefa em curso e o critério de pronto</span>
+    handoffs/latest.md  <span class="k"># índice das passagens de bastão</span>
+    <span class="d">handoffs/history/</span>  <span class="k"># cada passagem, com data, nunca sobrescrita</span>
+    FALHAS.md  <span class="k"># o que quebrou e a menor correção</span>
+    README.md  <span class="k"># o processo do início ao fim, com quem faz cada passo</span></div></div></article><article class="slide" id="s3"><header><span class="n">3</span><h3>O vigia: trabalho longo sem terminal aberto</h3></header><p class="txt">Quando uma tarefa demora horas (um vídeo renderizando, por exemplo), a sessão não precisa ficar aberta esperando. Ela escreve um bilhete e sai.</p><div class="corpo"><div class="fluxo"><div class="caixa"><div class="i" aria-hidden="true">📝</div><b>CONTINUAR.md</b><span>o que falta e as ordens</span></div><span class="seta" aria-hidden="true">→</span><div class="caixa"><div class="i" aria-hidden="true">⏱️</div><b>Vigia</b><span>confere a cada 5 min</span></div><span class="seta" aria-hidden="true">→</span><div class="caixa"><div class="i" aria-hidden="true">✅</div><b>Ficou pronto</b></div><span class="seta" aria-hidden="true">→</span><div class="caixa"><div class="i" aria-hidden="true">🤖</div><b>Sessão nova</b><span>lê só o bilhete</span></div><span class="seta" aria-hidden="true">→</span><div class="caixa"><div class="i" aria-hidden="true">📱</div><b>Aviso</b><span>no Telegram</span></div></div></div><p class="dica"><b>A lição:</b> o bilhete é um arquivo. Quem continua não precisa lembrar de nada: precisa ler.</p></article><article class="slide" id="s4"><header><span class="n">4</span><h3>AGENTS.md: o formato aberto</h3></header><p class="txt">É um README para agentes: build, testes e convenções que não cabem no README de gente. Nasceu da colaboração entre OpenAI Codex, Amp, Google Jules, Cursor e Factory e hoje é mantido pela Agentic AI Foundation, na Linux Foundation.</p><ul class="pontos"><li>Lido por Codex, Jules, Cursor, Aider, goose, opencode, Zed, Warp, Devin e outros</li><li>O Claude Code lê o <code>CLAUDE.md</code>; com a linha <code>@AGENTS.md</code> ele lê o mesmo arquivo (parte 4)</li></ul></article><article class="slide" id="s5"><header><span class="n">5</span><h3>Vercel: AGENTS.md ou skills?</h3></header><p class="txt">Em janeiro de 2026 a Vercel testou agentes escrevendo código com APIs novas do Next.js 16. Um índice da documentação de 8 KB dentro do AGENTS.md acertou 100%. As skills chegaram a 79%, e só quando o agente era mandado usar.</p><div class="corpo"><div class="tabela-cx"><table class="tabela"><thead><tr><th>Onde estava o conhecimento</th><th>Acerto (teste da Vercel)</th></tr></thead><tbody><tr><td>Índice dentro do AGENTS.md</td><td>100%</td></tr><tr><td>Skill, com ordem explícita de usar</td><td>até 79%</td></tr><tr><td>Skill, sem ordem</td><td>igual a não ter nada</td></tr></tbody></table></div></div><p class="dica"><b>Leitura honesta:</b> é um teste da própria Vercel, num caso só. A lição prática: o que o agente precisa sempre vai no AGENTS.md; procedimento que só às vezes se usa vira skill.</p></article><article class="slide" id="s6"><header><span class="n">6</span><h3>Google: Conductor</h3></header><p class="txt">Extensão do Gemini CLI (dezembro de 2025) com a ideia de desenvolvimento guiado por contexto: produto, tecnologia, jeito de trabalhar e plano ficam em Markdown dentro do repositório, não no chat.</p><div class="corpo"><div class="arvore" role="img" aria-label="Estrutura do Conductor"><span class="d">conductor/</span>
+    product.md  <span class="k"># o que se constrói e para quem</span>
+    tech-stack.md  <span class="k"># linguagens e ferramentas</span>
+    workflow.md  <span class="k"># como o time trabalha</span>
+    tracks.md  <span class="k"># as frentes de trabalho</span>
+    <span class="d">tracks/&lt;frente&gt;/spec.md · plan.md</span>  <span class="k"># o que fazer e em que ordem</span></div></div></article><article class="slide" id="s7"><header><span class="n">7</span><h3>A wiki LLM dos cérebros</h3></header><p class="txt">Ideia publicada por Andrej Karpathy em 2026: em vez de buscar pedaços de documentos a cada pergunta, o LLM compila as fontes numa wiki em Markdown que cresce. Os nossos projetos de "segundo cérebro" seguem esse desenho.</p><ul class="pontos"><li><b>Ingerir</b>: uma fonte nova atualiza as páginas</li><li><b>Perguntar</b>: o agente responde pela wiki, citando a fonte</li><li><b>Revisar</b>: procura contradição e página velha</li></ul><div class="corpo"><div class="arvore" role="img" aria-label="Estrutura da wiki LLM"><span class="d">cerebro/</span>
+    AGENTS.md  <span class="k"># as regras da casa</span>
+    <span class="d">fontes/</span>  <span class="k"># material bruto, nunca editado (o raw/)</span>
+    wiki/index.md  <span class="k"># catálogo: o agente lê primeiro</span>
+    wiki/log.md  <span class="k"># o que entrou e quando, só acrescenta</span>
+    <span class="d">wiki/entidades/  wiki/conceitos/</span>  <span class="k"># páginas ligadas com [[link]]</span>
+    decisoes/registro.md  <span class="k"># decisões, só acrescenta</span></div></div></article><article class="slide" id="s8"><header><span class="n">8</span><h3>Lado a lado</h3></header><div class="corpo"><div class="tabela-cx"><table class="tabela"><thead><tr><th>Desenho</th><th>Arquivo de regras</th><th>Onde fica o estado</th><th>Para quê</th></tr></thead><tbody><tr><td>Núcleo INEMA</td><td><code>AGENTS.md</code></td><td><code>context/</code>, <code>tasks/</code>, <code>handoffs/</code></td><td>continuar o trabalho entre sessões</td></tr><tr><td>AGENTS.md (aberto)</td><td><code>AGENTS.md</code></td><td>no próprio projeto</td><td>um formato para todos os agentes</td></tr><tr><td>Skills (Anthropic, Vercel, Codex)</td><td><code>SKILL.md</code></td><td>pasta da skill</td><td>procedimento que se repete</td></tr><tr><td>Conductor (Google)</td><td><code>product.md</code>, <code>workflow.md</code></td><td><code>tracks/</code></td><td>planejar e executar por frente</td></tr><tr><td>Wiki LLM</td><td><code>AGENTS.md</code></td><td><code>wiki/</code>, <code>decisoes/</code></td><td>conhecimento que se acumula</td></tr></tbody></table></div></div><p class="dica"><b>O ponto em comum:</b> regras num arquivo que o agente lê primeiro, estado em arquivos com data, e nada importante só no chat.</p></article></div></div></section>
+<section class="extra"><div class="wrap"><div class="pronto"><h3>✓ Pronto quando</h3><ul><li>Você explica por que a decisão de ontem precisa estar num arquivo</li><li>O seu projeto tem <code>AGENTS.md</code> e pelo menos um arquivo de estado (<code>tasks/current.md</code>)</li><li>Você sabe quando algo vira regra no AGENTS.md e quando vira skill</li></ul></div><div class="pronto" style="border-left-color:var(--fill);margin-top:16px"><h3>Para ir além</h3><ul><li><a href="https://agents.md" target="_blank" rel="noopener">AGENTS.md</a></li><li><a href="https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals" target="_blank" rel="noopener">Vercel: AGENTS.md outperforms skills in our agent evals</a></li><li><a href="https://developers.googleblog.com/conductor-introducing-context-driven-development-for-gemini-cli/" target="_blank" rel="noopener">Google: Conductor para o Gemini CLI</a></li><li><a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener">Karpathy: LLM Wiki</a></li></ul></div><div class="vizinhos" style="margin-top:26px"><a href="../../manha/5-git/"><small>Anterior</small><b>Git, GitHub e a instalação do agente</b></a><a class="prox" href="../../tarde/"><small>Próximo</small><b>Tarde</b></a></div></div></section></main>
+<div class="controle" role="group" aria-label="Apresentar"><button type="button" data-ant>← Anterior</button><span></span><button type="button" data-prox>Próximo →</button><button type="button" data-sair>Sair (Esc)</button></div>
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>Imersão Do chat ao agente · INEMA.CLUB</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/imersao-chat-agentes" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>window.TXT={"temaClaro": "Tema claro", "temaEscuro": "Tema escuro", "copiado": "Copiado", "selecione": "Selecione e copie"};</script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
