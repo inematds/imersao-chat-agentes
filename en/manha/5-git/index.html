@@ -94,6 +94,7 @@
 <span class="c"># after each commit:</span>
 <span class="p">$ </span><span class="cmd">git push</span>
 <span class="c"># on another computer (or on the VPS):</span>
+<span class="c"># Replace &lt;user&gt; with your GitHub username</span>
 <span class="p">$ </span><span class="cmd">git clone git@github.com:&lt;user&gt;/meu-primeiro-agente.git</span></pre></div></div><p class="dica"><b>Private first:</b> Only make public what you've reviewed. If you accidentally publish a <code>.env</code>, it stays in the history. Rotate the secret right away.</p></article><article class="slide" id="s9"><header><span class="n">9</span><h3>Check that the secret was left out</h3></header><div class="corpo"><div class="term"><div class="barra"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="abas" role="tablist"><button class="aba" type="button" data-so="maclinux" aria-selected="true">Mac / Linux</button><button class="aba" type="button" data-so="windowspower" aria-selected="false">Windows (PowerShell)</button></span><button class="copia" type="button">Copy</button></div><pre data-so="maclinux"><span class="p">$ </span><span class="cmd">git status</span>
 <span class="o">nothing to commit, working tree clean</span>
 <span class="p">$ </span><span class="cmd">git ls-files | grep -c &#x27;^.env$&#x27;</span>

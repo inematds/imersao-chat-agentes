@@ -1122,5 +1122,9 @@
  "Ainda não tem o Claude ou o Codex no PC?": "¿Todavía no tienes Claude o Codex en tu PC?",
  "rode os comandos desta parte dentro da VPS (`ssh vps`), onde a parte 1 instalou, ou faça a parte 5 antes e volte aqui.": "ejecuta los comandos de esta parte dentro de la VPS (`ssh vps`), donde hiciste la instalación en la parte 1, o haz primero la parte 5 y vuelve aquí.",
  "USER : lembre que meu nome é ...": "USUARIO : recuerda que mi nombre es ...",
- "JARVIS: Seu nome é ...": "JARVIS: Tu nombre es ..."
+ "JARVIS: Seu nome é ...": "JARVIS: Tu nombre es ...",
+ "com sudo (poder de administrador)": "con sudo (privilegios de administrador)",
+ "sudo:": "sudo:",
+ "roda o comando como administrador e pede a sua senha. Na VPS, o Node do sistema exige o `sudo` para instalar o Codex.": "Ejecuta el comando como administrador y te pide tu contraseña. En la VPS, el Node del sistema requiere `sudo` para instalar Codex.",
+ "troque <user> pelo seu usuário do GitHub": "Reemplaza <user> por tu nombre de usuario de GitHub"
 }

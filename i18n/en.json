@@ -1086,7 +1086,7 @@
  "O assistente que o Nei Maldaner, criador da INEMA, usa no dia a dia: fila de tarefas, roteador, Claude e Codex pela assinatura, memória, agenda e travas.": "The assistant Nei Maldaner, creator of INEMA, uses every day. It has a task queue, a router, Claude and Codex through subscriptions, memory, a calendar, and safeguards.",
  "O v3 é o assistente pessoal do Nei Maldaner, criador da INEMA e instrutor da imersão, em uso diário. É o que o INTELECTO ensina, crescido: fila de tarefas, um roteador que separa conversa de trabalho, Claude e Codex pela assinatura, memória, agenda e uma guarda que esconde segredos.": "v3 is the personal assistant that Nei Maldaner, creator of INEMA and instructor for the workshop, uses every day. It builds on what INTELECTO teaches with a task queue, a router that separates chat from work, Claude and Codex through subscriptions, memory, a calendar, and a safeguard that hides secrets.",
  "Uma busca pelo início do token não acha o token em nenhum arquivo do projeto além do `.env` (no cofre ele fica cifrado)": "Searching for the start of the token finds it only in `.env` among the project files (it's encrypted in the vault)",
- "para scripts .ps1, libere só para o seu usuário (uma vez; responda S). O npm da parte 5 também precisa disso": "For .ps1 scripts, allow them for your user account only (once. Enter S). npm in part 5 needs this too.",
+ "para scripts .ps1, libere só para o seu usuário (uma vez; responda S). O npm da parte 5 também precisa disso": "For .ps1 scripts, allow them for your user account only (once. Enter Y). npm in part 5 needs this too.",
  "O gh é instalado na parte 5; no `gh auth login`, escolha SSH (ou rode `gh auth refresh -s admin:public_key`). Sem o gh, pelo site: GitHub → Settings → SSH and GPG keys → New SSH key, e cole o conteúdo do .pub.": "You install gh in part 5. In `gh auth login`, choose SSH (or run `gh auth refresh -s admin:public_key`). If you don’t have gh, go to GitHub → Settings → SSH and GPG keys → New SSH key, and paste the contents of the .pub file.",
  "se aparecer \"PasswordAuthentication yes\" (ex.: 50-cloud-init.conf), abra esse arquivo com sudo nano e troque para no": "If you see \"PasswordAuthentication yes\" (for example, in 50-cloud-init.conf), open that file with sudo nano and change yes to no.",
  "A caixa da imersão (dias 2 e 3) pede o WSL": "The workshop environment (days 2 and 3) requires WSL.",
@@ -1122,5 +1122,9 @@
  "Ainda não tem o Claude ou o Codex no PC?": "Don’t have Claude or Codex on your PC yet?",
  "rode os comandos desta parte dentro da VPS (`ssh vps`), onde a parte 1 instalou, ou faça a parte 5 antes e volte aqui.": "Run the commands in this section on the VPS (`ssh vps`), where you installed Claude or Codex in part 1, or do part 5 first and come back here.",
  "USER : lembre que meu nome é ...": "USER : remember that my name is ...",
- "JARVIS: Seu nome é ...": "JARVIS: Your name is ..."
+ "JARVIS: Seu nome é ...": "JARVIS: Your name is ...",
+ "com sudo (poder de administrador)": "with sudo (administrator privileges)",
+ "sudo:": "sudo:",
+ "roda o comando como administrador e pede a sua senha. Na VPS, o Node do sistema exige o `sudo` para instalar o Codex.": "Runs the command as an administrator and asks for your password. On the VPS, the system's Node installation requires `sudo` to install Codex.",
+ "troque <user> pelo seu usuário do GitHub": "Replace <user> with your GitHub username"
 }
