@@ -210,6 +210,7 @@ def coleta_vis(v):
 
 
 # ---------------------------------------------------------------- terminal
+NOTA_CHAT = "Mande **uma linha por mensagem**: o **Copiar** copia uma de cada vez."
 NOTA_LINHA = "Este bloco abre um programa ou faz perguntas no meio: o **Copiar** copia uma linha por vez. Cole, rode, responda (ou saia do programa) e clique de novo."
 
 
@@ -307,10 +308,14 @@ def terminal(cmd, ui, uid):
         marca = f'<div class="so so-{so}">{ui["so_" + so]}</div>'
     if interativo(cmd):
         cmd = dict(cmd, linha=True)
-    notas = ([cmd["nota"]] if cmd.get("nota") else []) + ([NOTA_LINHA] if cmd.get("linha") else [])
+    notas = ([cmd["nota"]] if cmd.get("nota") else []) + ([nota_linha(cmd)] if cmd.get("linha") else [])
     nota = "".join(f'<div class="rodape">{inline(n)}</div>' for n in notas)
     lin = ' data-linha="1"' if cmd.get("linha") else ""
     return f'<div class="term"{lin}>{barra}{marca}{"".join(pres)}{nota}</div>'
+
+
+def nota_linha(cmd):
+    return NOTA_CHAT if cmd["abas"][0][0] == "Telegram" else NOTA_LINHA
 
 
 def coleta_cmd(cmd):
@@ -323,7 +328,7 @@ def coleta_cmd(cmd):
                 coleta(ln[2:].strip())
     coleta(cmd.get("nota"))
     if cmd.get("linha"):
-        coleta(NOTA_LINHA)
+        coleta(nota_linha(cmd))
 
 
 # ---------------------------------------------------------------- moldura
