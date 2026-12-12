@@ -2160,5 +2160,9 @@
  "tudo do canal mora nesta pasta; abra o agente sempre daqui": "everything for the channel lives in this folder. Always launch the agent from here",
  "O script `confere.py` está pronto na aula 4 do curso de Publicações (o link fica no fim desta página)": "The `confere.py` script is ready to use in lesson 4 of the Publishing course (the link is at the bottom of this page)",
  "**Primeiro o script, depois a agenda:** rode à mão uma vez. De manhã, leia o `roteiro.md`: quem publica é você": "**Run the script first, then schedule it:** run it manually once. In the morning, read `roteiro.md`. You handle the publishing",
- "Primeiro, dois arquivos na mesma pasta": "First, two files in the same folder"
+ "Primeiro, dois arquivos na mesma pasta": "First, two files in the same folder",
+ "O arquivo fica em `~/projetos`. Mande o primeiro pedido, responda às dez perguntas e só então mande o segundo.": "The file is in `~/projetos`. Send the first request, answer all ten questions, and only then send the second request.",
+ "ou você grava": "or you record it",
+ "Para pedir só três: `/promoavatar seu assunto | alvos=jovens,60mais,tecnicos`. Sem isso, sai um vídeo para cada público do sistema": "To request just three: `/promoavatar seu assunto | alvos=jovens,60mais,tecnicos`. Without this, you get one video for each audience in the system",
+ "**Comece por este:** `/explicavideo seu assunto | portao` para depois do roteiro e depois do visual. Sem o `| portao`, o vídeo vai ao ar sozinho": "**Start with this:** `/explicavideo seu assunto | portao` pauses after the script and again after the visuals. Without `| portao`, the video goes live automatically"
 }

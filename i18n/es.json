@@ -2161,5 +2161,9 @@
  "tudo do canal mora nesta pasta; abra o agente sempre daqui": "todo lo del canal está en esta carpeta; abre siempre el agente desde aquí",
  "O script `confere.py` está pronto na aula 4 do curso de Publicações (o link fica no fim desta página)": "El script `confere.py` está listo en la clase 4 del curso de Publicaciones (el enlace está al final de esta página)",
  "**Primeiro o script, depois a agenda:** rode à mão uma vez. De manhã, leia o `roteiro.md`: quem publica é você": "**Primero el script, después la programación:** ejecútalo a mano una vez. Por la mañana, lee `roteiro.md`: tú publicas",
- "Primeiro, dois arquivos na mesma pasta": "Primero, dos archivos en la misma carpeta"
+ "Primeiro, dois arquivos na mesma pasta": "Primero, dos archivos en la misma carpeta",
+ "O arquivo fica em `~/projetos`. Mande o primeiro pedido, responda às dez perguntas e só então mande o segundo.": "El archivo está en `~/projetos`. Envía el primer pedido, responde las diez preguntas y solo entonces envía el segundo.",
+ "ou você grava": "o tú grabas",
+ "Para pedir só três: `/promoavatar seu assunto | alvos=jovens,60mais,tecnicos`. Sem isso, sai um vídeo para cada público do sistema": "Para pedir solo tres: `/promoavatar seu assunto | alvos=jovens,60mais,tecnicos`. Sin eso, se genera un video para cada público del sistema",
+ "**Comece por este:** `/explicavideo seu assunto | portao` para depois do roteiro e depois do visual. Sem o `| portao`, o vídeo vai ao ar sozinho": "**Empieza por este:** `/explicavideo seu assunto | portao` se detiene después del guion y después de la parte visual. Sin `| portao`, el video se publica automáticamente"
 }
