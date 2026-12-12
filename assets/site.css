@@ -173,7 +173,8 @@ a.cartao:hover{border-color:var(--amb)}
 .raias .fase.falha{border-color:var(--bad);background:var(--badbg)}
 .raias .fase.espera{border-style:dashed;background:var(--bg2)}
 .raias .raia code{background:none;border:0;padding:0;font-size:.88rem;color:inherit}
-body.apresenta .raias{grid-template-rows:repeat(var(--r),68px)}
+body.apresenta .raias{grid-template-rows:repeat(var(--r),62px)}
+body.apresenta .raias .fase{min-height:50px;padding-top:4px;padding-bottom:4px}
 
 /* cartões de link */
 .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}

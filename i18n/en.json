@@ -2144,5 +2144,21 @@
  "**Primeiro o script, depois a agenda:** peça o `rodar.sh` e rode à mão uma vez": "**Script first, schedule second:** ask for `rodar.sh` and run it by hand once",
  "ponha três pedidos na **fila caseira** (tópico 1, slide 4), rode, deixe o terminal aberto e leia as respostas em `fila/feito` amanhã. Ela só escreve texto: não publica nem gasta crédito de vídeo.": "put three requests in the **DIY queue** (topic 1, slide 4), run it, leave the terminal open, and read the replies in `fila/feito` tomorrow. It only writes text. It doesn’t publish anything or use video credits.",
  "Traz `/explicavideo`, `/promoavatar`, `/rtex`, `/r7ex` e `refazvideo`. Não traz `transcrever` nem `imagem`.": "It includes `/explicavideo`, `/promoavatar`, `/rtex`, `/r7ex`, and `refazvideo`. It doesn’t include `transcrever` or `imagem`.",
- "**Na caixa Docker**, o seu `/pronto` gasta créditos do HeyGen": "**In the Docker container**, your `/pronto` uses HeyGen credits"
+ "**Na caixa Docker**, o seu `/pronto` gasta créditos do HeyGen": "**In the Docker container**, your `/pronto` uses HeyGen credits",
+ "Dez tarefas no chat são a sua noite inteira na frente da tela. Transcrever áudios, criar a imagem da promoção, montar vídeos: com a fila do **inemaccbot**, você manda as dez pelo celular e volta só para conferir. Cinco tópicos curtos, com os diagramas dos fluxos e o link do curso completo de cada um.": "Ten tasks in the chat can keep you in front of the screen all night. With the **inemaccbot** queue, you can send all ten from your phone, from transcribing audio to creating a promo image and putting together videos. Come back just to check the results. Five short topics, each with workflow diagrams and a link to the full course.",
+ "Vídeo da promoção: ele monta, você aprova": "Promo video: the bot puts it together, you approve it",
+ "leia a primeira resposta:": "read the first reply:",
+ "Mande o primeiro pedido, responda às dez perguntas e só então mande o segundo.": "Send the first request, answer all ten questions, and then send the second request.",
+ "Vídeo da promoção": "Promo video",
+ "vídeo pronto": "video ready",
+ "Todas as skills e fluxos. Cada um pede a sua ferramenta: `transcrever` usa o inemavox (programa de transcrição); `imagem`, uma chave da Agnes (site de imagens).": "All the skills and workflows. Each needs its own tool. `transcrever` uses inemavox (a transcription program). `imagem` needs a key from Agnes (an image website).",
+ "**Na caixa Docker**, o seu `/pronto` gasta créditos do HeyGen, o site que grava o apresentador digital": "**In the Docker environment**, running `/pronto` uses credits from HeyGen, the website that records the digital presenter",
+ "Para pedir só três: `/promoavatar seu assunto | alvos=jovens,60mais,tecnicos`. Sem isso, saem os doze públicos": "To request just three: `/promoavatar seu assunto | alvos=jovens,60mais,tecnicos`. Otherwise, it generates videos for all twelve audiences",
+ "O `promoavatar3` faz três vídeos por público": "`promoavatar3` makes three videos per audience",
+ "Precisa de conta no HeyGen: gravar o avatar (tracejado, é espera) gasta crédito": "You need a HeyGen account. Recording the avatar (the dashed line marks a wait) uses credits",
+ "Abra o `claude` em `~/projetos`, escolha uma tarefa com portão do seu `fila-no-papel.md` e peça o desenho.": "Open `claude` in `~/projetos`, pick a task with an approval step from `fila-no-papel.md`, and ask for a diagram.",
+ "tudo do canal mora nesta pasta; abra o agente sempre daqui": "everything for the channel lives in this folder. Always launch the agent from here",
+ "O script `confere.py` está pronto na aula 4 do curso de Publicações (o link fica no fim desta página)": "The `confere.py` script is ready to use in lesson 4 of the Publishing course (the link is at the bottom of this page)",
+ "**Primeiro o script, depois a agenda:** rode à mão uma vez. De manhã, leia o `roteiro.md`: quem publica é você": "**Run the script first, then schedule it:** run it manually once. In the morning, read `roteiro.md`. You handle the publishing",
+ "Primeiro, dois arquivos na mesma pasta": "First, two files in the same folder"
 }

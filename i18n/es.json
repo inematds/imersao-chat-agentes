@@ -2145,5 +2145,21 @@
  "**Primeiro o script, depois a agenda:** peça o `rodar.sh` e rode à mão uma vez": "**Primero el script, después la agenda:** pide `rodar.sh` y ejecútalo una vez a mano",
  "ponha três pedidos na **fila caseira** (tópico 1, slide 4), rode, deixe o terminal aberto e leia as respostas em `fila/feito` amanhã. Ela só escreve texto: não publica nem gasta crédito de vídeo.": "pon tres pedidos en la **cola casera** (tema 1, diapositiva 4), ejecútala, deja la terminal abierta y mañana lee las respuestas en `fila/feito`. Solo escribe texto: no publica ni consume créditos de video.",
  "Traz `/explicavideo`, `/promoavatar`, `/rtex`, `/r7ex` e `refazvideo`. Não traz `transcrever` nem `imagem`.": "Incluye `/explicavideo`, `/promoavatar`, `/rtex`, `/r7ex` y `refazvideo`. No incluye `transcrever` ni `imagem`.",
- "**Na caixa Docker**, o seu `/pronto` gasta créditos do HeyGen": "**En el contenedor Docker**, tu `/pronto` consume créditos de HeyGen"
+ "**Na caixa Docker**, o seu `/pronto` gasta créditos do HeyGen": "**En el contenedor Docker**, tu `/pronto` consume créditos de HeyGen",
+ "Dez tarefas no chat são a sua noite inteira na frente da tela. Transcrever áudios, criar a imagem da promoção, montar vídeos: com a fila do **inemaccbot**, você manda as dez pelo celular e volta só para conferir. Cinco tópicos curtos, com os diagramas dos fluxos e o link do curso completo de cada um.": "Diez tareas en el chat te ocupan toda la noche frente a la pantalla. Transcribir audios, crear la imagen de la promoción, montar videos: con la cola de **inemaccbot**, envías las diez desde el celular y vuelves solo para revisar. Cinco temas breves, con los diagramas de los flujos y el enlace al curso completo de cada uno.",
+ "Vídeo da promoção: ele monta, você aprova": "Video de la promoción: él lo monta, tú lo apruebas",
+ "leia a primeira resposta:": "lee la primera respuesta:",
+ "Mande o primeiro pedido, responda às dez perguntas e só então mande o segundo.": "Envía el primer pedido, responde las diez preguntas y solo entonces envía el segundo.",
+ "Vídeo da promoção": "Video de la promoción",
+ "vídeo pronto": "video listo",
+ "Todas as skills e fluxos. Cada um pede a sua ferramenta: `transcrever` usa o inemavox (programa de transcrição); `imagem`, uma chave da Agnes (site de imagens).": "Todas las skills y los flujos. Cada uno requiere su propia herramienta: `transcrever` usa inemavox (programa de transcripción); `imagem` requiere una clave de Agnes (sitio de imágenes).",
+ "**Na caixa Docker**, o seu `/pronto` gasta créditos do HeyGen, o site que grava o apresentador digital": "**En el entorno Docker**, tu `/pronto` consume créditos de HeyGen, el sitio que graba al presentador digital",
+ "Para pedir só três: `/promoavatar seu assunto | alvos=jovens,60mais,tecnicos`. Sem isso, saem os doze públicos": "Para pedir solo tres: `/promoavatar seu assunto | alvos=jovens,60mais,tecnicos`. Si omites eso, se generan videos para los doce públicos",
+ "O `promoavatar3` faz três vídeos por público": "`promoavatar3` hace tres videos por público",
+ "Precisa de conta no HeyGen: gravar o avatar (tracejado, é espera) gasta crédito": "Necesitas una cuenta en HeyGen: grabar el avatar (la línea discontinua indica una espera) consume créditos",
+ "Abra o `claude` em `~/projetos`, escolha uma tarefa com portão do seu `fila-no-papel.md` e peça o desenho.": "Abre `claude` en `~/projetos`, elige una tarea con un paso de aprobación en tu `fila-no-papel.md` y pide el diagrama.",
+ "tudo do canal mora nesta pasta; abra o agente sempre daqui": "todo lo del canal está en esta carpeta; abre siempre el agente desde aquí",
+ "O script `confere.py` está pronto na aula 4 do curso de Publicações (o link fica no fim desta página)": "El script `confere.py` está listo en la clase 4 del curso de Publicaciones (el enlace está al final de esta página)",
+ "**Primeiro o script, depois a agenda:** rode à mão uma vez. De manhã, leia o `roteiro.md`: quem publica é você": "**Primero el script, después la programación:** ejecútalo a mano una vez. Por la mañana, lee `roteiro.md`: tú publicas",
+ "Primeiro, dois arquivos na mesma pasta": "Primero, dos archivos en la misma carpeta"
 }
