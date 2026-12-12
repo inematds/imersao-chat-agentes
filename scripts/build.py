@@ -315,7 +315,7 @@ def terminal(cmd, ui, uid):
 
 
 def nota_linha(cmd):
-    return NOTA_CHAT if cmd["abas"][0][0] == "Telegram" else NOTA_LINHA
+    return NOTA_CHAT if cmd["abas"][0][0] in ("Telegram", "Claude Code / Codex") else NOTA_LINHA
 
 
 def coleta_cmd(cmd):
