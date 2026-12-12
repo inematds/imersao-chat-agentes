@@ -261,3 +261,7 @@ body.apresenta .dica,body.apresenta .alerta{margin-top:10px;padding:10px 14px;fo
 
 body.apresenta .onde{margin-top:8px;font-size:.84rem}
 .term .so-linux{background:#1b2333;color:#93c5fd}
+/* diagrama com 10 colunas: letra e margem menores para não quebrar palavra */
+.raias[style*="--c:10"] .fase{margin:0 2px;padding-left:2px;padding-right:2px}
+.raias[style*="--c:10"] .fase b{font-size:.76rem;letter-spacing:-.01em}
+.raias[style*="--c:10"] .fase span{font-size:.7rem}
