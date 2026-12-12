@@ -1,4 +1,4 @@
-# Imersão Do chat ao agente · Dia 1
+# Imersão Do chat ao agente · Dias 1 e 2
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -11,9 +11,13 @@ seus canais, as versões do Jarvis, os assistentes do mercado, o v3 e o `modelos
 Claude Code ou o Codex lê para construir o seu Jarvis. Cada tópico é uma página de apresentação com
 explicação curta, desenho simples e os comandos do Mac, do Windows e da VPS prontos para copiar.
 
+No **Dia 2**, as filas: por que uma fila, como o inemaccbot trabalha, os fluxos desenhados fila por fila, o canal do seu
+nicho com portão de aprovação e os links dos cursos completos.
+
 - **Abrir:** https://inematds.github.io/imersao-chat-agentes/
 - **Manhã:** https://inematds.github.io/imersao-chat-agentes/manha/
 - **Tarde:** https://inematds.github.io/imersao-chat-agentes/tarde/
+- **Dia 2:** https://inematds.github.io/imersao-chat-agentes/dia2/
 - Em inglês: `/en/` · em espanhol: `/es/`
 
 Cada página tem o botão **Apresentar**: um slide por tela, setas do teclado para navegar, Esc para sair.
@@ -55,6 +59,7 @@ Estrutura:
 ```
 modelos/               arquivos prontos para baixar (meu-assistente.md)
 conteudo/paginas.py   conteúdo de todas as páginas (fonte única, PT)
+conteudo/dia2.py      conteúdo do Dia 2 (filas e publicações)
 scripts/build.py      gerador (PT na raiz, EN em en/, ES em es/)
 scripts/traduz.py     tradução pelo inema-traduz (nunca API)
 scripts/confere.py    confere links internos, comandos e textos sem tradução

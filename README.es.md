@@ -1,4 +1,4 @@
-# Inmersión Del chat al agente · Día 1
+# Inmersión Del chat al agente · Días 1 y 2
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -6,9 +6,14 @@
 
 Material de presentación del Día 1 de la inmersión presencial **Del chat al agente** (del 11 al 13 de diciembre de 2026). Por la mañana se cubren los fundamentos que nadie enseña, desde la terminal en Mac y Windows, las carpetas, la clave SSH, la VPS, WSL y Docker hasta los archivos de Claude Code y Codex, Git y la estructura de carpetas que da contexto a la IA. Por la tarde, el tema es tu propio Jarvis, con los archivos de INTELECTO, Telegram y sus canales, las versiones de Jarvis, los asistentes del mercado y el v3. Cada tema tiene su propia página de presentación con una explicación breve, un esquema sencillo y los comandos para Mac, Windows y la VPS listos para copiar.
 
+El **Día 2**, las colas: por qué usar una, cómo trabaja inemaccbot, los flujos dibujados cola por cola, el canal de tu nicho con
+aprobación y los enlaces a los cursos completos. En la tarde del Día 1 también está `modelos/meu-assistente.md`, un archivo listo (en portugués) que
+Claude Code o Codex lee para construir tu Jarvis.
+
 - **Abrir** https://inematds.github.io/imersao-chat-agentes/es/
 - **Mañana** https://inematds.github.io/imersao-chat-agentes/es/manha/
 - **Tarde** https://inematds.github.io/imersao-chat-agentes/es/tarde/
+- **Día 2:** https://inematds.github.io/imersao-chat-agentes/es/dia2/
 - En inglés (`/en/`) · en español (`/es/`)
 
 Cada página tiene el botón **Presentar**. Se muestra una diapositiva por pantalla. Usa las flechas del teclado para navegar y Esc para salir.
@@ -49,6 +54,8 @@ La estructura del proyecto es la siguiente.
 
 ```
 conteudo/paginas.py   contenido de todas las páginas (fuente única, PT)
+conteudo/dia2.py      contenido del Día 2 (colas y publicaciones)
+modelos/              archivos listos para descargar (meu-assistente.md)
 scripts/build.py      generador (PT en la raíz, EN en en/, ES en es/)
 scripts/traduz.py     traducción mediante inema-traduz (sin usar la API)
 scripts/confere.py    comprueba los enlaces internos, los comandos y los textos sin traducir

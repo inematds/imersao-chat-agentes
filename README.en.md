@@ -1,4 +1,4 @@
-# From chat to agent Workshop · Day 1
+# From chat to agent Workshop · Days 1 and 2
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -11,9 +11,14 @@ files, Telegram and its channels, the different versions of Jarvis, commercially
 topic has its own presentation page with a short explanation, a simple diagram, and ready-to-copy commands for Mac,
 Windows, and the VPS.
 
+On **Day 2**, queues: why you need one, how inemaccbot works, the flows drawn queue by queue, a channel for your niche with an
+approval gate, and links to the full courses. In the afternoon of Day 1 you also get `modelos/meu-assistente.md`, a ready-made file (in Portuguese) that
+Claude Code or Codex reads to build your own Jarvis.
+
 - **Open:** https://inematds.github.io/imersao-chat-agentes/en/
 - **Morning:** https://inematds.github.io/imersao-chat-agentes/en/manha/
 - **Afternoon:** https://inematds.github.io/imersao-chat-agentes/en/tarde/
+- **Day 2:** https://inematds.github.io/imersao-chat-agentes/en/dia2/
 - In English: `/en/` · in Spanish: `/es/`
 
 Each page has a **Present** button. Slides appear one per screen. Use the arrow keys to navigate and Esc to exit.
@@ -55,6 +60,8 @@ python3 -m http.server 8000   # open http://localhost:8000
 
 ```
 conteudo/paginas.py   content for all pages (single source, PT)
+conteudo/dia2.py      Day 2 content (queues and publishing)
+modelos/              ready-made files to download (meu-assistente.md)
 scripts/build.py      generator (PT at the root, EN in en/, ES in es/)
 scripts/traduz.py     translation through inema-traduz (never via API)
 scripts/confere.py    checks internal links, commands, and untranslated text

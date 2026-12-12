@@ -12,13 +12,18 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "conteudo"))
 import paginas as C  # noqa: E402
+import dia2  # noqa: E402
+
+C.TURNOS["dia2"] = dia2.TURNO
+C.PAGINAS += dia2.PAGINAS
+ORDEM = ("manha", "tarde", "dia2")  # seções, na ordem do menu
 
 REPO = "imersao-chat-agentes"
 GITHUB = f"https://github.com/inematds/{REPO}"
 SITE = f"https://inematds.github.io/{REPO}/"
 
 UI = {
-    "pt": dict(lang="pt-BR", idioma="Idioma", manha="Manhã", tarde="Tarde", inicio="Início",
+    "pt": dict(lang="pt-BR", idioma="Idioma", manha="Manhã", tarde="Tarde", dia2="Dia 2", inicio="Início",
                temaClaro="Tema claro", temaEscuro="Tema escuro", copiar="Copiar", copiado="Copiado",
                selecione="Selecione e copie", apresentar="Apresentar", ant="← Anterior", prox="Próximo →",
                sair="Sair (Esc)", pronto="Pronto quando", aprofunde="Para ir além", anterior="Anterior",
@@ -29,7 +34,7 @@ UI = {
                so_igual="✓ Igual no Mac, no Linux e no Windows.",
                so_cada="⚠️ Cada sistema tem o seu comando: abra a aba do seu (Windows, Mac ou VPS).",
                so_linux="🐧 Roda dentro do Linux (VPS ou WSL): o mesmo comando para quem veio do Mac ou do Windows."),
-    "en": dict(lang="en", idioma="Language", manha="Morning", tarde="Afternoon", inicio="Home",
+    "en": dict(lang="en", idioma="Language", manha="Morning", tarde="Afternoon", dia2="Day 2", inicio="Home",
                temaClaro="Light theme", temaEscuro="Dark theme", copiar="Copy", copiado="Copied",
                selecione="Select and copy", apresentar="Present", ant="← Previous", prox="Next →",
                sair="Exit (Esc)", pronto="Done when", aprofunde="Go further", anterior="Previous",
@@ -40,7 +45,7 @@ UI = {
                so_igual="✓ Same on Mac, Linux and Windows.",
                so_cada="⚠️ Each system has its own command: open your tab (Windows, Mac or VPS).",
                so_linux="🐧 Runs inside Linux (VPS or WSL): the same command whether you came from Mac or Windows."),
-    "es": dict(lang="es", idioma="Idioma", manha="Mañana", tarde="Tarde", inicio="Inicio",
+    "es": dict(lang="es", idioma="Idioma", manha="Mañana", tarde="Tarde", dia2="Dia 2", inicio="Inicio",
                temaClaro="Tema claro", temaEscuro="Tema oscuro", copiar="Copiar", copiado="Copiado",
                selecione="Selecciona y copia", apresentar="Presentar", ant="← Anterior", prox="Siguiente →",
                sair="Salir (Esc)", pronto="Listo cuando", aprofunde="Para ir más allá", anterior="Anterior",
@@ -134,12 +139,37 @@ def vis(v):
             return (f'<div class="lado {cls}"><div class="i" aria-hidden="true">{ico}</div><b>{inline(tit)}</b>'
                     f'<code>{html.escape(cod)}</code><span>{inline(txt)}</span></div>')
         return f'<div class="chave">{lado(priv, "priv")}<div class="meio" aria-hidden="true">⇄</div>{lado(pub, "pub")}</div>'
+    if tipo == "links":
+        return '<div class="links">' + "".join(
+            f'<a href="{html.escape(u)}" target="_blank" rel="noopener"><span class="i" aria-hidden="true">{ico}</span>'
+            f'<b>{inline(tit)}</b><span>{inline(d)}</span></a>' for ico, tit, d, u in dados) + "</div>"
+    if tipo == "raias":
+        return raias(*v[1:])
     if tipo == "tabela":
         cab, linhas = dados
         th = "".join(f"<th>{inline(c)}</th>" for c in cab)
         trs = "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in l) + "</tr>" for l in linhas)
         return f'<div class="tabela-cx"><table class="tabela"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
     raise ValueError(tipo)
+
+
+def raias(cols, nomes, passos, liga):
+    """Diagrama em raias: uma linha por fila, uma caixa por fase. A linha amarela (SVG) passa por trás das caixas."""
+    n = len(nomes)
+    linhas = "".join(f'<div class="faixa" style="grid-row:{k + 1}"></div><div class="raia" style="grid-row:{k + 1}"><b>{inline(a)}</b>'
+                     + (f"<span>{inline(b)}</span>" if b else "") + "</div>" for k, (a, b) in enumerate(nomes))
+    svg = ""
+    if liga:
+        d = []
+        for (r1, c1, l1, *_), (r2, c2, l2, *_) in zip(passos, passos[1:]):
+            d.append(f"M{c1 + l1 / 2} {r1 + .5}H{c2}V{r2 + .5}H{c2 + l2 / 2}")
+        svg = (f'<svg class="linhas" style="grid-row:1/{n + 1};grid-column:2/{cols + 2}" viewBox="0 0 {cols} {n}" '
+               f'preserveAspectRatio="none" aria-hidden="true"><path d="{"".join(d)}"/></svg>')
+    caixas = "".join(
+        f'<div class="fase{" " + tp if tp else ""}" style="grid-row:{r + 1};grid-column:{c + 2}/span {l}">'
+        + (f'<i aria-hidden="true">{k}</i>' if liga else "") + f'<b>{inline(tit)}</b>' + (f"<span>{inline(sub)}</span>" if sub else "") + "</div>"
+        for k, (r, c, l, tit, sub, tp) in enumerate(passos, 1))
+    return (f'<div class="raias-cx" tabindex="0"><div class="raias" style="--c:{cols};--r:{n}">{linhas}{svg}{caixas}</div></div>')
 
 
 def coleta_vis(v):
@@ -165,6 +195,14 @@ def coleta_vis(v):
     elif tipo == "chave":
         for d in dados:
             coleta(d[1]); coleta(d[3])
+    elif tipo == "links":
+        for _, tit, d, _u in dados:
+            coleta(tit); coleta(d)
+    elif tipo == "raias":
+        for a, b in v[2]:
+            coleta(a); coleta(b)
+        for _r, _c, _l, tit, sub, _t in v[3]:
+            coleta(tit); coleta(sub)
     elif tipo == "tabela":
         cab, linhas = dados
         [coleta(c) for c in cab]
@@ -313,8 +351,7 @@ def moldura(pid, lang, titulo, descricao, corpo, ui, slides=False):
     alt = "".join(f'<link rel="alternate" hreflang="{UI[l]["lang"]}" href="{SITE}{url_pagina(pid, l)}">' for l in LANGS)
     turno = pid.split("/")[0] if pid else ""
     menu = (f'<a href="{rel(pid, lang, "", lang)}">{ui["inicio"]}</a>'
-            f'<a{" class=\"on\"" if turno == "manha" else ""} href="{rel(pid, lang, "manha", lang)}">{ui["manha"]}</a>'
-            f'<a{" class=\"on\"" if turno == "tarde" else ""} href="{rel(pid, lang, "tarde", lang)}">{ui["tarde"]}</a>')
+            + "".join(f'<a{" class=on" if turno == x else ""} href="{rel(pid, lang, x, lang)}">{ui[x]}</a>' for x in ORDEM))
     controle = (f'<div class="controle" role="group" aria-label="{ui["apresentar"]}"><button type="button" data-ant>{ui["ant"]}</button>'
                 f'<span></span><button type="button" data-prox>{ui["prox"]}</button>'
                 f'<button type="button" data-sair>{ui["sair"]}</button></div>') if slides else ""
@@ -383,8 +420,8 @@ def hero(trilha_html, nm, esp, manchete, lead, fatos, visual, botoes, img=""):
 def pagina_topico(p, lista, lang, ui):
     pid = p["id"]
     turno = p["turno"]
-    nome_turno = ui["manha"] if turno == "manha" else ui["tarde"]
-    trilha = (f'<a href="{rel(pid, lang, "", lang)}">{ui["dia"]}</a> · <a href="{rel(pid, lang, turno, lang)}">{nome_turno}</a>'
+    nome_turno = ui[turno]
+    trilha = (f'<a href="{rel(pid, lang, "", lang)}">{ui["inicio"] if turno == "dia2" else ui["dia"]}</a> · <a href="{rel(pid, lang, turno, lang)}">{nome_turno}</a>'
               f' · {inline(p["rotulo"])}')
     botoes = (f'<a class="btn" href="#s1">{inline(p["botao"])}</a>'
               f'<button class="btn ghost" type="button" data-apresentar>▶ {ui["apresentar"]}</button>')
@@ -427,8 +464,9 @@ def pagina_topico(p, lista, lang, ui):
         b = mesmos[i + 1]
         viz += f'<a class="prox" href="{rel(pid, lang, b["id"], lang)}"><small>{ui["proximo"]}</small><b>{inline(b["titulo"])}</b></a>'
     else:
-        outro = "tarde" if turno == "manha" else ""
-        rot = ui["tarde"] if outro else ui["inicio"]
+        k = ORDEM.index(turno) + 1
+        outro = ORDEM[k] if k < len(ORDEM) else ""
+        rot = ui[outro] if outro else ui["inicio"]
         viz += f'<a class="prox" href="{rel(pid, lang, outro, lang)}"><small>{ui["proximo"]}</small><b>{rot}</b></a>'
     corpo.append(f'<section class="extra"><div class="wrap">{extra}<div class="vizinhos" style="margin-top:26px">{viz}</div></div></section></main>')
     titulo = f'{t(p["titulo"])} · {t(C.MARCA)}'
@@ -447,35 +485,36 @@ def cartao(p, de_pid, lang, ui, grande=False):
 def pagina_turno(turno, lista, lang, ui):
     d = C.TURNOS[turno]
     pid = turno
-    trilha = f'<a href="{rel(pid, lang, "", lang)}">{ui["dia"]}</a> · {ui["manha"] if turno == "manha" else ui["tarde"]}'
+    trilha = f'<a href="{rel(pid, lang, "", lang)}">{ui["inicio"] if turno == "dia2" else ui["dia"]}</a> · {ui[turno]}'
     botoes = f'<a class="btn" href="#topicos">{ui["saiba"]}</a>'
     corpo = [hero(trilha, d["nm"], d["esp"], d["manchete"], d["lead"], d["fatos"], d.get("visual"), botoes)]
     cards = "".join(cartao(p, pid, lang, ui) for p in lista if p["turno"] == turno)
     corpo.append(f'<main><section id="topicos"><div class="wrap"><p class="kicker">{ui["topicos"]}</p>'
                  f'<h2>{inline(d["h2"])}</h2><p class="sub">{inline(d["sub"])}</p><div class="grade">{cards}</div></div></section></main>')
-    return moldura(pid, lang, f'{ui["manha"] if turno == "manha" else ui["tarde"]} · {t(C.MARCA)}', t(d["lead"]), "\n".join(corpo), ui)
+    return moldura(pid, lang, f'{ui[turno]} · {t(C.MARCA)}', t(d["lead"]), "\n".join(corpo), ui)
 
 
 def pagina_inicio(lista, lang, ui):
     d = C.INICIO
     botoes = (f'<a class="btn" href="{rel("", lang, "manha", lang)}">{ui["manha"]} →</a>'
-              f'<a class="btn ghost" href="{rel("", lang, "tarde", lang)}">{ui["tarde"]} →</a>')
+              f'<a class="btn ghost" href="{rel("", lang, "tarde", lang)}">{ui["tarde"]} →</a>'
+              f'<a class="btn ghost" href="{rel("", lang, "dia2", lang)}">{ui["dia2"]} →</a>')
     img = f'<figure class="foto"><img src="{rel("", lang, "", "pt")}assets/img/hero.jpg" alt="" width="1200" height="675"></figure>'.replace('"./assets','"assets')
     corpo = [hero(inline(d["trilha"]), d["nm"], d["esp"], d["manchete"], d["lead"], d["fatos"], d.get("visual"), botoes, img)]
     turnos = ""
-    for tn in ("manha", "tarde"):
+    for tn in ORDEM:
         x = C.TURNOS[tn]
         n = sum(1 for p in lista if p["turno"] == tn)
         itens = "".join(f'<li>{inline(p["titulo"])}</li>' for p in lista if p["turno"] == tn)
         turnos += (f'<a class="cartao grande" href="{rel("", lang, tn, lang)}"><span class="ico" aria-hidden="true">{x["ico"]}</span>'
-                   f'<span class="num">{ui["manha"] if tn == "manha" else ui["tarde"]} · {n}</span><h3>{inline(x["cartao"])}</h3>'
+                   f'<span class="num">{(ui["dia"] + " · " if tn != "dia2" else "") + ui[tn]} · {n}</span><h3>{inline(x["cartao"])}</h3>'
                    f'<p>{inline(x["resumo"])}</p><ul class="pontos" style="margin-top:4px">{itens}</ul><span class="vai">{ui["abrir"]} →</span></a>')
     corpo.append(f'<main><section id="turnos"><div class="wrap"><p class="kicker">{inline(d["kicker"])}</p><h2>{inline(d["h2"])}</h2>'
                  f'<p class="sub">{inline(d["sub"])}</p><div class="grade">{turnos}</div></div></section>')
     pre = "".join(f'<li>{inline(x)}</li>' for x in d["precisa"])
     corpo.append(f'<section id="precisa"><div class="wrap"><p class="kicker">{inline(d["precisa_k"])}</p><h2>{inline(d["precisa_h2"])}</h2>'
                  f'<ul class="pontos">{pre}</ul></div></section></main>')
-    return moldura("", lang, f'{t(C.MARCA)} · {ui["dia"]}', t(d["lead"]), "\n".join(corpo), ui)
+    return moldura("", lang, f'{t(C.MARCA)} · {t(d["nm"])}', t(d["lead"]), "\n".join(corpo), ui)
 
 
 # ---------------------------------------------------------------- coleta de textos
@@ -532,7 +571,7 @@ def main():
             (pasta / "index.html").write_text(conteudo, encoding="utf-8")
             n += 1
         grava("", pagina_inicio(C.PAGINAS, lang, ui))
-        for tn in ("manha", "tarde"):
+        for tn in ORDEM:
             grava(tn, pagina_turno(tn, C.PAGINAS, lang, ui))
         for p in C.PAGINAS:
             grava(p["id"], pagina_topico(p, C.PAGINAS, lang, ui))
