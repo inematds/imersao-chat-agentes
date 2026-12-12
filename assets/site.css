@@ -155,7 +155,7 @@ a.cartao:hover{border-color:var(--amb)}
 
 /* raias: uma linha por fila, uma caixa por fase */
 .raias-cx{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
-.raias{display:grid;grid-template-columns:108px repeat(var(--c),minmax(86px,1fr));grid-template-rows:repeat(var(--r),76px);min-width:calc(108px + var(--c)*86px);position:relative}
+.raias{display:grid;grid-template-columns:108px repeat(var(--c),minmax(78px,1fr));grid-template-rows:repeat(var(--r),76px);min-width:calc(108px + var(--c)*78px);position:relative}
 .raias .faixa{grid-column:1/-1;border-top:1px solid var(--line)}
 .raias .faixa:first-child{border-top:0}
 .raias .raia{grid-column:1;align-self:center;padding:0 10px 0 14px;line-height:1.2;position:sticky;left:0;z-index:3;background:var(--bg2)}
