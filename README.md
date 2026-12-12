@@ -7,7 +7,8 @@
 Material de apresentação do Dia 1 da imersão presencial **Do chat ao agente** (11 a 13/12/2026). De manhã, a base que
 ninguém ensina: terminal no Mac e no Windows, pastas, chave SSH, VPS, WSL, Docker, os arquivos do Claude Code e do
 Codex, Git e a estrutura de pastas que dá contexto à IA. À tarde, o seu Jarvis: os arquivos do INTELECTO, o Telegram e
-seus canais, as versões do Jarvis, os assistentes do mercado e o v3. Cada tópico é uma página de apresentação com
+seus canais, as versões do Jarvis, os assistentes do mercado, o v3 e o `modelos/meu-assistente.md`: um arquivo pronto que o
+Claude Code ou o Codex lê para construir o seu Jarvis. Cada tópico é uma página de apresentação com
 explicação curta, desenho simples e os comandos do Mac, do Windows e da VPS prontos para copiar.
 
 - **Abrir:** https://inematds.github.io/imersao-chat-agentes/
@@ -52,6 +53,7 @@ python3 -m http.server 8000   # abra http://localhost:8000
 Estrutura:
 
 ```
+modelos/               arquivos prontos para baixar (meu-assistente.md)
 conteudo/paginas.py   conteúdo de todas as páginas (fonte única, PT)
 scripts/build.py      gerador (PT na raiz, EN em en/, ES em es/)
 scripts/traduz.py     tradução pelo inema-traduz (nunca API)
